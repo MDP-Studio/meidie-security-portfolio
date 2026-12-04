@@ -1,6 +1,6 @@
 # Meidie Fei Portfolio
 
-Recruiter-focused engineering portfolio for junior cyber security, IT support and QA roles. The homepage features PhishAnalyze and links to real demos and tests. The public résumé downloads directly from the header.
+Recruiter-focused portfolio for junior security engineering roles. The homepage features PhishAnalyze, a Python phishing detection pipeline, and links to real demos and tests. The public resume downloads directly from the header.
 
 Live URL: <https://meidie.mdpstudio.com.au>
 
@@ -15,7 +15,7 @@ Historical Netlify fallback: <https://meidie-security-portfolio.netlify.app>
 - `security.html` - deployable web version of the security policy.
 - `artifact-manifest.json` - machine-readable artifact integrity and provenance surface.
 - `evidence-registry.json` - reviewed project, policy, release, commit, and signing/provenance disclosure sources with a 45-day review window.
-- `evidence.html` - project-checks guide with a dated report and optional technical details.
+- `evidence.html` - [project-checks guide](https://meidie.mdpstudio.com.au/evidence.html) with a dated report and optional technical details, separate from the homepage.
 - `reports/evidence-freshness.*` - dated Markdown and JSON snapshot shipped with the site.
 - `.well-known/security.txt` - machine-readable security contact surface.
 - `robots.txt` and `sitemap.xml` - crawler entry points for the public portfolio and security contact surface.
@@ -81,11 +81,9 @@ PyPI, and portfolio hostnames. Public content markers may be compared in memory,
 but response bodies, headers, credentials, tokens, cookies, and query strings are
 never written to the reports.
 
-Known baseline warning: `MDP-Studio/cf-dns-action` does not currently publish a
-repository `SECURITY.md`. It is outside this remediation slice, so the registry
-keeps the recommendation visible under an accepted-risk waiver that expires on
-2026-08-31. The scheduled workflow does not fail solely on this active waiver,
-but an expired waiver becomes an error.
+The registry requires a published security policy for `MDP-Studio/cf-dns-action`.
+Review the [current policy](https://github.com/MDP-Studio/cf-dns-action/security/policy)
+and the dated project-checks report for the observed status.
 
 The production security-header policy is kept in `deploy/nginx.conf`; the
 historical Netlify fallback mirrors it in `netlify.toml`. It includes HSTS, CSP,

@@ -14,31 +14,48 @@ const resume = read("resume/Meidie_Fei_Cyber_Security_Resume.md");
 const manifest = JSON.parse(read("artifact-manifest.json"));
 const projectArticles = [...home.matchAll(/<article class="project-brief(?: [^"]*)?" id="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)];
 
-test("homepage and resume cover the current technical role targets", () => {
-  for (const content of [home, resume]) {
-    for (const target of [/IT support/i, /service desk/i, /junior cyber security/i, /QA/i, /technical internship/i]) {
-      assert.match(content, target);
-    }
+test("the homepage and share preview focus on security engineering without narrowing the resume", () => {
+  const title = "Meidie Fei | Security Engineering Portfolio";
+  const intro = home.match(/<p class="candidate-summary">([^<]+)<\/p>/)[1];
+  const shareTitle = home.match(/property="og:title" content="([^"]+)"/)[1];
+  const shareDescription = home.match(/property="og:description" content="([^"]+)"/)[1];
+  const shareImage = home.match(/property="og:image" content="([^"]+)"/)[1];
+  const shareAsset = "assets/linkedin-featured-portfolio.png";
+  const shareVersion = crypto.createHash("sha256").update(fs.readFileSync(path.join(root, shareAsset))).digest("hex").slice(0, 12);
+  assert.ok(home.includes(`<title>${title}</title>`));
+  assert.equal(shareTitle, title);
+  assert.ok(home.includes(`<meta name="twitter:title" content="${shareTitle}">`));
+  assert.ok(home.includes(`<meta name="twitter:description" content="${shareDescription}">`));
+  assert.equal(shareImage, `https://meidie.mdpstudio.com.au/${shareAsset}?v=${shareVersion}`);
+  assert.ok(home.includes(`<meta name="twitter:image" content="${shareImage}">`));
+  assert.match(intro, /Melbourne.*phishing detection.*security automation.*Python/i);
+  assert.match(shareDescription, /PhishAnalyze.*Python phishing detection pipeline.*resume/i);
+  assert.match(home, /Junior security engineering roles in Melbourne/);
+  assert.doesNotMatch(`${intro} ${shareTitle} ${shareDescription}`, /IT support|service desk|\bQA\b|technical internship|prototype/i);
+  for (const target of [/IT support/i, /service desk/i, /junior cyber security/i, /QA/i, /technical internship/i]) {
+    assert.match(resume, target);
   }
   const person = JSON.parse(home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   assert.equal(person.name, "Meidie Fei");
-  assert.match(person.description, /IT support/);
-  assert.match(person.description, /junior cyber security/);
+  assert.match(person.description, /security engineering.*phishing detection.*Python/);
+  assert.doesNotMatch(person.description, /IT support|service desk|\bQA\b/i);
 });
 
-test("RMIT 30 November 2026 program completion, availability, visa category and notice remain accurate and distinct", () => {
+test("education and availability stay accurate without publishing visa details on the homepage", () => {
   for (const content of [home, resume]) {
     assert.match(content, /Program completed 30 November 2026/i);
-    assert.match(content, /Student visa \(subclass 500\)/);
-    assert.match(content, /work is subject to current visa conditions/i);
     assert.match(content, /two weeks after an offer/i);
     assert.doesNotMatch(content, /conferred on 30 November|awarded.{0,30}Master|Master.{0,30}awarded/i);
     assert.doesNotMatch(content, /unrestricted work rights|permanent resident|485 visa granted/i);
     assert.doesNotMatch(content, /Course requirements completed October 2026|All-day availability from November/i);
     assert.doesNotMatch(content, /December 2026|Thursday to Sunday|15-25 hours|final semester/i);
   }
-  assert.match(home, /<dt>Full-time availability<\/dt><dd>[^<]+<\/dd>/i);
-  assert.match(home, /<dt>Visa<\/dt><dd>Student visa/i);
+  assert.match(home, /GPA 3\.3\/4\.0/);
+  assert.match(home, /GPA 3\.20\/4\.0/);
+  assert.match(home, /<dt>Availability<\/dt><dd>Open to full-time roles\. Available to start two weeks after an offer\./i);
+  assert.doesNotMatch(home, /student visa|subclass 500|visa conditions|<dt>Visa<\/dt>/i);
+  assert.match(resume, /Student visa \(subclass 500\)/);
+  assert.match(resume, /work is subject to current visa conditions/i);
   assert.match(resume, /^Availability \| Available for full-time roles/m);
 });
 
@@ -49,29 +66,39 @@ test("experience uses confirmed paid duties and bounded supervised project claim
     assert.match(content, /Supervised RMIT industry project/i);
     assert.match(content, /Shadow Play by Peppers/);
     assert.match(content, /Houseperson/);
-    assert.match(content, /Excel annual reports and dashboards/);
+    assert.match(content, /(?:Excel annual|annual Excel) reports and dashboards/);
     assert.doesNotMatch(content, /99%\+|80-120 orders|inventory database discrepancies|MYOB/);
     assert.doesNotMatch(content, /Housekeeping Attendant, Shadow Play by Peppers/);
     assert.doesNotMatch(content, /65 Coventry|Waralee/);
   }
+  const primary = home.match(/<article class="experience-primary">([\s\S]*?)<\/article>/)[1];
+  const additional = home.match(/<section class="additional-work"[^>]*>([\s\S]*?)<\/section>/)[1];
+  assert.match(primary, /<h3>Cynch Security<\/h3>/);
+  assert.match(primary, /<time datetime="2026-07">Jul<\/time> - <time datetime="2026-10">Oct 2026<\/time>/);
+  assert.match(additional, /<h4>Hotel Products Direct/);
+  assert.match(additional, /<h4>Shadow Play by Peppers/);
+  assert.doesNotMatch(home, /Government personnel agency, Indonesia|\bVBA\b/i);
+  assert.doesNotMatch(primary, /Shadow Play by Peppers|Hotel Products Direct/);
 });
 
-test("each main project uses a real screenshot, public source evidence, and explicit prototype boundary", () => {
+test("each main project keeps public source links visible and its scope limits in the disclosure", () => {
   const projects = projectArticles.map((match) => match[2]);
   assert.equal(projects.length, 4);
-  const expectedScreenshots = [
-    "assets/screenshot-phishanalyze.png",
-    "assets/screenshot-rmm-hunter.png",
-    "assets/screenshot-securevote.png",
-    "assets/screenshot-cryptotoolkit.png",
-  ];
+  const expectedRepositories = ["Automated-Phishing-Detection", "rmm-hunter", "secure-voting-platform", "crypto-toolkit"];
+  const expectedScreenshots = ["assets/screenshot-phishanalyze.png", "assets/screenshot-rmm-hunter.png", null, "assets/screenshot-cryptotoolkit.png"];
   projects.forEach((project, idx) => {
-    assert.match(project, idx === 3 ? /<dt>Work shown<\/dt>/ : /<dt>My contribution<\/dt>/);
-    assert.match(project, /<dt>Validation<\/dt>/);
-    assert.match(project, /<dt>Boundary<\/dt>/);
-    assert.match(project, /https:\/\/github\.com\/MDP-Studio\//);
-    assert.ok(project.includes(`src="${expectedScreenshots[idx]}"`), `missing real screenshot ${expectedScreenshots[idx]}`);
-    assert.ok(fs.existsSync(path.join(root, expectedScreenshots[idx])), `screenshot missing on disk: ${expectedScreenshots[idx]}`);
+    const disclosure = project.match(/<details class="project-evidence">([\s\S]*?)<\/details>/);
+    assert.ok(disclosure);
+    const visible = project.replace(disclosure[0], "");
+    assert.ok(visible.includes(`href="https://github.com/MDP-Studio/${expectedRepositories[idx]}"`));
+    assert.doesNotMatch(visible, /<dt>Boundary<\/dt>|\bprototype\b|unsigned historical beta/i);
+    for (const label of ["My contribution", "Validation", "Boundary"]) assert.ok(disclosure[1].includes(`<dt>${label}</dt>`));
+    const screenshot = expectedScreenshots[idx];
+    if (screenshot) {
+      assert.ok(project.includes(`src="${screenshot}"`) && fs.existsSync(path.join(root, screenshot)), `missing real screenshot ${screenshot}`);
+    } else {
+      assert.doesNotMatch(project, /<img\b/);
+    }
   });
   assert.match(projects[0], /not paid client delivery|not a production detection guarantee/i);
   assert.match(projects[1], /unsigned historical beta/);
@@ -85,22 +112,25 @@ test("the compact intro leads to PhishAnalyze with evidence links and its screen
   const intro = home.match(/<section class="candidate-hero"[^>]*>([\s\S]*?)<\/section>/)[1];
   const feature = projectArticles[0][2];
   const featureDetails = feature.indexOf('<details class="project-evidence">');
-  assert.match(intro, /href="#phishanalyze">View project/);
+  assert.match(intro, /href="https:\/\/phishanalyze\.mdpstudio\.com\.au\/"[^>]*>Open PhishAnalyze/);
   assert.doesNotMatch(intro, /<img\b/);
   assert.match(feature.slice(0, featureDetails), /<h2 id="projects-title">PhishAnalyze \/ PayShield<\/h2>/);
   assert.match(feature.slice(0, featureDetails), /href="https:\/\/phishanalyze\.mdpstudio\.com\.au\//);
   assert.match(feature.slice(0, featureDetails), /href="https:\/\/github\.com\/MDP-Studio\/Automated-Phishing-Detection\/blob\/main\/tests\/integration\/test_full_pipeline\.py"/);
+  assert.match(feature.slice(0, featureDetails), /href="https:\/\/payshield\.mdpstudio\.com\.au\//);
   assert.match(feature.slice(feature.indexOf("</details>")), /src="assets\/screenshot-phishanalyze\.png"/);
 });
 
-test("the other project snapshots and links are available on demand, without adding length by default", () => {
+test("compact project links are visible while deeper evidence and optional screenshots stay collapsed", () => {
   for (const [, id, project] of projectArticles.slice(1)) {
     const disclosure = project.match(/<details class="project-evidence">([\s\S]*?)<\/details>/);
     assert.ok(disclosure, `${id} needs a closed-by-default disclosure`);
-    assert.match(project.slice(0, disclosure.index), /<h4>[^<]+<\/h4>\s*<p>[^<]+<\/p>/);
-    assert.match(disclosure[1], /https:\/\/github\.com\/MDP-Studio\//);
-    assert.match(disclosure[1], /<img src="assets\/screenshot-[^"]+"/);
-    assert.doesNotMatch(project.replace(disclosure[0], ""), /<img\b/);
+    const visible = project.replace(disclosure[0], "");
+    assert.match(visible, /<h4>[^<]+<\/h4>\s*<p>[^<]+<\/p>/);
+    assert.match(visible, /https:\/\/github\.com\/MDP-Studio\//);
+    assert.doesNotMatch(visible, /<img\b/);
+    if (id === "securevote") assert.doesNotMatch(disclosure[1], /<img\b/);
+    else assert.match(disclosure[1], /class="project-evidence-grid"[\s\S]*?<img src="assets\/screenshot-[^"]+"/);
   }
 });
 
@@ -160,6 +190,8 @@ test("all local page and fragment links resolve, including policy back-links", (
 });
 
 test("supporting pages put visitor actions first and keep technical references behind disclosures", () => {
+  assert.match(home, /href="security\.html">Report a security issue<\/a>/);
+  assert.doesNotMatch(home, /href="(?:\.\/)?evidence\.html(?:[?#][^"]*)?"/);
   assert.match(security, /<h1 id="page-title">Report a security issue<\/h1>[\s\S]*?href="mailto:[^"]+">Email a security report<\/a>/);
   assert.match(security, /<details[^>]*id="integrity">[\s\S]*?artifact-manifest\.json/);
   assert.match(evidence, /<h1 id="page-title">Project checks<\/h1>[\s\S]*?href="reports\/evidence-freshness\.md" download>Download the dated report/);
@@ -189,9 +221,9 @@ test("the headers are name-only and the location preference is city-neutral", ()
 test("each main project uses a native keyboard-operable evidence disclosure", () => {
   const disclosures = [...home.matchAll(/<details class="project-evidence">([\s\S]*?)<\/details>/g)];
   assert.equal(disclosures.length, 4);
-  for (const [idx, [, content]] of disclosures.entries()) {
+  for (const [, content] of disclosures) {
     assert.match(content, /<summary>Contribution, tests &amp; limits/);
-    for (const field of [idx === 3 ? "Work shown" : "My contribution", "Validation", "Boundary"]) {
+    for (const field of ["My contribution", "Validation", "Boundary"]) {
       assert.ok(content.includes(`<dt>${field}</dt>`));
     }
   }

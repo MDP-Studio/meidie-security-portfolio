@@ -41,15 +41,6 @@ def text(draw, xy, value, fill="#101828", fnt=F_BODY, anchor=None):
     draw.text(xy, value, fill=fill, font=fnt, anchor=anchor)
 
 
-def pill(draw, xy, label, fill, ink="#ffffff"):
-    x, y = xy
-    bbox = draw.textbbox((0, 0), label, font=F_SMALL)
-    w = bbox[2] - bbox[0] + 28
-    rounded(draw, (x, y, x + w, y + 38), 8, fill)
-    text(draw, (x + 14, y + 8), label, ink, F_SMALL)
-    return x + w + 10
-
-
 def cover_crop(path, size):
     img = Image.open(path).convert("RGB")
     target_w, target_h = size
@@ -81,48 +72,26 @@ def main():
     draw.polygon([(785, 0), (1200, 0), (1200, 627), (650, 627)], fill="#e7f6f3")
     draw.polygon([(930, 0), (1200, 0), (1200, 627), (1040, 627)], fill="#172033")
 
-    rounded(draw, (52, 54, 112, 114), 12, "#172033")
-    text(draw, (82, 72), "MF", "#ffffff", font(24, True), anchor="ma")
-    text(draw, (132, 67), "Meidie Fei", "#101828", F_H2)
+    text(draw, (58, 68), "Meidie Fei", "#101828", F_H2)
 
-    rounded(draw, (58, 154, 384, 200), 8, "#e7f6f3")
-    text(draw, (78, 166), "SECURITY ANALYST PORTFOLIO", "#0f766e", F_SMALL)
+    rounded(draw, (58, 154, 421, 200), 8, "#e7f6f3")
+    text(draw, (78, 166), "SECURITY ENGINEERING PORTFOLIO", "#0f766e", F_SMALL)
 
-    text(draw, (58, 226), "Security projects", "#101828", F_H1)
-    text(draw, (58, 288), "recruiters can open,", "#101828", F_H1)
-    text(draw, (58, 350), "test, and review.", "#101828", F_H1)
+    text(draw, (58, 226), "I build and test", "#101828", F_H1)
+    text(draw, (58, 288), "security tools.", "#101828", F_H1)
 
-    text(draw, (58, 436), "PayShield, PhishAnalyze, SecureVote,", "#344054", F_BODY)
-    text(draw, (58, 472), "CryptoToolkit, AES Secure Vault, and", "#344054", F_BODY)
-    text(draw, (58, 508), "evidence-based security documentation.", "#344054", F_BODY)
-
-    x = 58
-    x = pill(draw, (x, 560), "Detection", "#0f766e")
-    x = pill(draw, (x, 560), "AppSec", "#2563b8")
-    x = pill(draw, (x, 560), "Crypto", "#9a6a00")
-    pill(draw, (x, 560), "Cloud", "#172033")
+    text(draw, (58, 397), "Phishing detection and security", "#344054", F_BODY)
+    text(draw, (58, 433), "automation with Python.", "#344054", F_BODY)
+    text(draw, (58, 530), "Melbourne, Australia", "#0f766e", F_SMALL)
 
     browser_frame(
         img,
-        (690, 80),
-        (440, 250),
-        ASSETS / "screenshot-payshield.png",
-        "payshield.mdpstudio.com.au",
-    )
-    browser_frame(
-        img,
-        (610, 318),
-        (380, 230),
+        (618, 154),
+        (524, 346),
         ASSETS / "screenshot-phishanalyze.png",
         "phishanalyze.mdpstudio.com.au",
     )
-    browser_frame(
-        img,
-        (865, 365),
-        (300, 190),
-        ASSETS / "screenshot-cryptotoolkit.png",
-        "ctool.mdpstudio.com.au",
-    )
+    text(draw, (618, 530), "FEATURED PROJECT: PHISHANALYZE", "#344054", F_SMALL)
 
     OUT.parent.mkdir(exist_ok=True)
     img.save(OUT, quality=94, optimize=True)
