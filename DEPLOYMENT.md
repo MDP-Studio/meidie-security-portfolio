@@ -26,10 +26,11 @@ node tools/check_page.js
 docker run --rm -v "$PWD/deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro" nginx:1.30.3-alpine@sha256:0d3b80406a13a767339fbe2f41406d6c7da727ab89cf8fae399e81f780f814d1 nginx -t
 ```
 
-Do not deploy when the evidence checker reports errors. Review warnings before
-continuing. The accepted baseline warning for this slice is the missing
-`SECURITY.md` in `MDP-Studio/cf-dns-action`, which remains visible because that
-project is outside scope.
+Do not deploy with unresolved evidence findings. A new content-addressed PDF
+will not exist at its production URL until the release. Before cutover, verify
+portfolio URLs against the candidate bundle, verify all other sources live, and
+label the resulting snapshot as release preflight. After cutover, rerun the
+standard live checker against the public hostname without substitutions.
 
 ## Remote update pattern
 

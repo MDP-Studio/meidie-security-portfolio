@@ -1,6 +1,6 @@
 {
   "schemaVersion": "meidie-security-portfolio.evidence-registry.v1",
-  "lastReviewedAt": "2026-08-20T16:45:00Z",
+  "lastReviewedAt": "2026-12-04T13:05:00Z",
   "reviewMaxAgeDays": 45,
   "portfolio": "https://meidie.mdpstudio.com.au",
   "methodology": "https://meidie.mdpstudio.com.au/evidence",
@@ -29,7 +29,7 @@
       "name": "RMM Hunter",
       "repository": "https://github.com/MDP-Studio/rmm-hunter",
       "defaultBranch": "main",
-      "evidenceCommit": "b6a52f748bbf6fb3acc80e3c0302b892c0944fb5",
+      "evidenceCommit": "91e85a1a75cb5e9651faa62054405496bfffc0d8",
       "surfaces": [
         { "kind": "product", "label": "RMM Hunter website", "url": "https://rmmhunter.mdpstudio.com.au/" },
         { "kind": "release", "label": "RMM Hunter releases", "url": "https://github.com/MDP-Studio/rmm-hunter/releases" }
@@ -49,7 +49,7 @@
       "name": "SecureVote",
       "repository": "https://github.com/MDP-Studio/secure-voting-platform",
       "defaultBranch": "main",
-      "evidenceCommit": "c32ac3c9e63535b18b8dcd1de074c9cb444873e7",
+      "evidenceCommit": "646512f311c38429baff53c82520946b0578562b",
       "surfaces": [
         { "kind": "repository", "label": "SecureVote source and verification evidence", "url": "https://github.com/MDP-Studio/secure-voting-platform" }
       ],
@@ -67,7 +67,7 @@
       "name": "CryptoToolkit",
       "repository": "https://github.com/MDP-Studio/crypto-toolkit",
       "defaultBranch": "master",
-      "evidenceCommit": "7dfbfde032ee4ee030299f63984e8c834ef8710d",
+      "evidenceCommit": "d04c71dc174f42e1ec8f08116c7403d91fc4f6d7",
       "surfaces": [
         { "kind": "product", "label": "CryptoToolkit live lab", "url": "https://ctool.mdpstudio.com.au/" },
         { "kind": "artifact", "label": "CryptoToolkit provenance guide", "url": "https://github.com/MDP-Studio/crypto-toolkit/blob/master/docs/release-provenance.md" }
@@ -107,19 +107,13 @@
       "name": "Cloudflare DNS Action",
       "repository": "https://github.com/MDP-Studio/cf-dns-action",
       "defaultBranch": "main",
-      "evidenceCommit": "fe80d148e9b884ae81a2bff06893199656afb73f",
+      "evidenceCommit": "b5a4dded5aa0fe085ca7bb10c2818858b89dd751",
       "surfaces": [
         { "kind": "repository", "label": "Cloudflare DNS Action source", "url": "https://github.com/MDP-Studio/cf-dns-action" }
       ],
       "securityPolicy": {
-        "expectation": "recommended",
-        "reason": "A security policy is recommended because the action handles deployment credentials through GitHub Actions.",
-        "waiver": {
-          "owner": "Portfolio maintainers",
-          "acceptedAt": "2026-07-13",
-          "expiresAt": "2026-08-31",
-          "reason": "Cloudflare DNS Action was explicitly excluded from this remediation slice. Reassess the repository policy gap before this date."
-        }
+        "expectation": "required",
+        "url": "https://github.com/MDP-Studio/cf-dns-action/security/policy"
       },
       "artifactTrust": {
         "status": "not-applicable",
@@ -131,7 +125,7 @@
       "name": "Cyber Command Center",
       "repository": "https://github.com/MDP-Studio/cyber-command-center",
       "defaultBranch": "main",
-      "evidenceCommit": "ebe3b58c3a7de9bb6d4da3bcc975abfc59e4d7cf",
+      "evidenceCommit": "ecc4a95bfac86ce4b0e17727570965ec7fa261a4",
       "surfaces": [
         { "kind": "product", "label": "Cyber Command Center live site", "url": "https://c3.mdpstudio.com.au/" }
       ],
@@ -152,7 +146,7 @@
       "surfaces": [
         { "kind": "product", "label": "Portfolio live site", "url": "https://meidie.mdpstudio.com.au/", "expectedContent": "Meidie Fei" },
         { "kind": "security-policy", "label": "Portfolio web security policy", "url": "https://meidie.mdpstudio.com.au/security", "expectedContent": "Security Policy | Meidie Fei" },
-        { "kind": "methodology", "label": "Evidence freshness methodology", "url": "https://meidie.mdpstudio.com.au/evidence", "expectedContent": "Portfolio evidence should expire loudly." },
+        { "kind": "methodology", "label": "Portfolio project checks", "url": "https://meidie.mdpstudio.com.au/evidence", "expectedContent": "Project Checks | Meidie Fei" },
         { "kind": "artifact", "label": "Portfolio artifact manifest", "url": "https://meidie.mdpstudio.com.au/artifact-manifest.json", "expectedContent": "meidie-security-portfolio.artifact-manifest.v1" },
         { "kind": "registry", "label": "Portfolio evidence registry", "url": "https://meidie.mdpstudio.com.au/evidence-registry.json", "expectedContent": "meidie-security-portfolio.evidence-registry.v1" },
         { "kind": "report", "label": "Evidence report JSON", "url": "https://meidie.mdpstudio.com.au/reports/evidence-freshness.json", "expectedContent": "meidie-security-portfolio.evidence-report.v1" },

@@ -1,6 +1,6 @@
 # Security Policy
 
-Last updated: 2026-08-21
+Last updated: 2026-12-04
 
 This policy covers Meidie Fei's public portfolio at <https://meidie.mdpstudio.com.au>. It gives visitors and security researchers a clear way to report issues without implying enterprise SOC, compliance, or bug bounty coverage.
 
@@ -57,8 +57,8 @@ Public disclosure should wait until the issue is fixed or a coordinated disclosu
 
 The portfolio references public artifacts through their canonical source pages. Do not trust third-party mirrors.
 
-- Resume PDF: <https://meidie.mdpstudio.com.au/assets/Meidie_Fei_Cyber_Security_Resume-db71f281ed7b.pdf>
-- Resume PDF SHA-256: `DB71F281ED7BAEB99CFAC66B115B1F2B31C630663E95D29D228D2889A09B68BD`
+- Resume PDF: <https://meidie.mdpstudio.com.au/assets/Meidie_Fei_Cyber_Security_Resume-164d43c0c186.pdf>
+- Resume PDF SHA-256: `164D43C0C186D223D61D6FA98BDC19E4658CC1F85656D1CBEB902248408010E5`
 - Resume signing status: The portfolio resume PDF is unsigned. Its published SHA-256 checksum supports byte-for-byte comparison but does not authenticate its origin or signer.
 - Artifact manifest: <https://meidie.mdpstudio.com.au/artifact-manifest.json>
 - RMM Hunter releases: <https://github.com/MDP-Studio/rmm-hunter/releases>

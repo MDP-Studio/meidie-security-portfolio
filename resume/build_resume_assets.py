@@ -1,6 +1,8 @@
 from html import escape
 from pathlib import Path
+import hashlib
 import re
+import shutil
 
 from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -12,7 +14,7 @@ from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import inch
-from reportlab.platypus import Paragraph, SimpleDocTemplate
+from reportlab.platypus import HRFlowable, Paragraph, SimpleDocTemplate
 
 
 BASE = Path(__file__).resolve().parent
@@ -25,9 +27,9 @@ DOCX_TARGET = BASE / "generated" / "Meidie_Fei_Cyber_Security_Resume.docx"
 def should_center(text: str) -> bool:
     return (
         text == "Melbourne, Australia"
-        or text.startswith("Graduate Security Engineer |")
+        or text.startswith("IT Support and Junior Cyber Security |")
         or text.startswith("Email:")
-        or text.startswith("Work rights |")
+        or text.startswith("Visa |")
         or text.startswith("Availability |")
     )
 
@@ -53,7 +55,7 @@ def add_hyperlink(paragraph, text: str, url: str) -> None:
     run_properties = OxmlElement("w:rPr")
 
     color = OxmlElement("w:color")
-    color.set(qn("w:val"), "1F5FBF")
+    color.set(qn("w:val"), "9E321B")
     run_properties.append(color)
 
     underline = OxmlElement("w:u")
@@ -93,16 +95,16 @@ def build_docx() -> None:
     DOCX_TARGET.parent.mkdir(parents=True, exist_ok=True)
     doc = Document()
     section = doc.sections[0]
-    section.top_margin = Inches(0.5)
-    section.bottom_margin = Inches(0.5)
-    section.left_margin = Inches(0.55)
-    section.right_margin = Inches(0.55)
+    section.top_margin = Inches(0.45)
+    section.bottom_margin = Inches(0.45)
+    section.left_margin = Inches(0.5)
+    section.right_margin = Inches(0.5)
 
     normal = doc.styles["Normal"]
     normal.font.name = "Calibri"
-    normal.font.size = Pt(9)
+    normal.font.size = Pt(8.8)
     normal.paragraph_format.space_after = Pt(2)
-    normal.paragraph_format.line_spacing = 1.0
+    normal.paragraph_format.line_spacing = 1.02
 
     for line in SOURCE.read_text(encoding="utf-8").splitlines():
         raw = line.rstrip()
@@ -120,7 +122,7 @@ def build_docx() -> None:
             p = doc.add_paragraph()
             run = p.add_run(clean_inline(raw[3:]).upper())
             run.bold = True
-            run.font.size = Pt(10.5)
+            run.font.size = Pt(10)
             p.paragraph_format.space_before = Pt(5)
             p.paragraph_format.space_after = Pt(2)
         elif raw.startswith("- "):
@@ -159,7 +161,9 @@ def inline_markup(text: str) -> str:
         elif part.startswith("[") and "](" in part and part.endswith(")"):
             match = re.match(r"\[(.*?)\]\((https?://.*?)\)", part)
             if match:
-                rendered.append(f'<a href="{escape(match.group(2))}" color="#1f5fbf">{escape(match.group(1))}</a>')
+                rendered.append(
+                    f'<a href="{escape(match.group(2))}" color="#9e321b">{escape(match.group(1))}</a>'
+                )
             else:
                 rendered.append(escape(part))
         else:
@@ -174,65 +178,78 @@ def styles():
             "Title",
             parent=base["Title"],
             fontName="Helvetica-Bold",
-            fontSize=16,
+            fontSize=15.5,
             leading=18,
             alignment=1,
             spaceAfter=2,
-            textColor=colors.HexColor("#111827"),
+            textColor=colors.HexColor("#141917"),
+        ),
+        "subtitle": ParagraphStyle(
+            "Subtitle",
+            parent=base["BodyText"],
+            fontName="Helvetica-Bold",
+            fontSize=9,
+            leading=11,
+            alignment=1,
+            spaceAfter=2,
+            textColor=colors.HexColor("#9e321b"),
         ),
         "normal": ParagraphStyle(
             "Normal",
             parent=base["BodyText"],
             fontName="Helvetica",
-            fontSize=8.7,
-            leading=10.2,
-            spaceAfter=2.2,
-            textColor=colors.HexColor("#111827"),
+            fontSize=8.3,
+            leading=9.9,
+            spaceAfter=2.0,
+            textColor=colors.HexColor("#1c2420"),
         ),
         "center": ParagraphStyle(
             "Center",
             parent=base["BodyText"],
             fontName="Helvetica",
-            fontSize=8.7,
-            leading=10.2,
+            fontSize=8.1,
+            leading=9.8,
             alignment=1,
-            spaceAfter=2.2,
-            textColor=colors.HexColor("#111827"),
+            spaceAfter=1.6,
+            textColor=colors.HexColor("#3a4540"),
         ),
         "heading": ParagraphStyle(
             "Heading",
             parent=base["Heading2"],
             fontName="Helvetica-Bold",
-            fontSize=9.4,
-            leading=10.4,
-            spaceBefore=5,
-            spaceAfter=2,
-            textColor=colors.HexColor("#0f172a"),
+            fontSize=8.8,
+            leading=10.2,
+            spaceBefore=5.5,
+            spaceAfter=1.5,
+            textColor=colors.HexColor("#141917"),
         ),
         "bullet": ParagraphStyle(
             "Bullet",
             parent=base["BodyText"],
             fontName="Helvetica",
-            fontSize=8.7,
-            leading=10.2,
-            leftIndent=14,
-            firstLineIndent=-8,
+            fontSize=8.2,
+            leading=9.8,
+            leftIndent=13,
+            firstLineIndent=-7,
             bulletIndent=2,
-            spaceAfter=1.2,
-            textColor=colors.HexColor("#111827"),
+            spaceAfter=1.4,
+            textColor=colors.HexColor("#1c2420"),
         ),
     }
 
 
-def build_pdf() -> None:
+def build_pdf() -> str:
     PDF_TARGET.parent.mkdir(parents=True, exist_ok=True)
     doc = SimpleDocTemplate(
         str(PDF_TARGET),
         pagesize=A4,
         rightMargin=0.45 * inch,
         leftMargin=0.45 * inch,
-        topMargin=0.42 * inch,
-        bottomMargin=0.42 * inch,
+        topMargin=0.38 * inch,
+        bottomMargin=0.38 * inch,
+        title="Meidie Fei - IT Support and Junior Cyber Security Resume",
+        author="Meidie Fei",
+        subject="Resume for IT Support, Junior Cyber Security, QA, and Technical Internships",
     )
     style_map = styles()
     story = []
@@ -246,19 +263,37 @@ def build_pdf() -> None:
             story.append(Paragraph(inline_markup(raw[2:]), style_map["title"]))
         elif raw.startswith("## "):
             story.append(Paragraph(escape(raw[3:].upper()), style_map["heading"]))
+            story.append(
+                HRFlowable(
+                    width="100%",
+                    thickness=0.6,
+                    color=colors.HexColor("#cfc8ba"),
+                    spaceBefore=0,
+                    spaceAfter=3,
+                )
+            )
         elif raw.startswith("- "):
             story.append(Paragraph(inline_markup(raw[2:]), style_map["bullet"], bulletText="-"))
+        elif raw.startswith("IT Support and Junior Cyber Security |"):
+            story.append(Paragraph(inline_markup(raw), style_map["subtitle"]))
         else:
             style = style_map["center"] if should_center(raw) else style_map["normal"]
             story.append(Paragraph(inline_markup(raw), style))
 
     doc.build(story)
+    digest = hashlib.sha256(PDF_TARGET.read_bytes()).hexdigest()
+    hashed_target = PDF_TARGET.with_name(f"{PDF_TARGET.stem}-{digest[:12]}.pdf")
+    shutil.copy2(PDF_TARGET, hashed_target)
+    return digest
 
 
 def main() -> None:
     build_docx()
-    build_pdf()
+    digest = build_pdf()
+    hashed_target = PDF_TARGET.with_name(f"{PDF_TARGET.stem}-{digest[:12]}.pdf")
     print(f"Wrote {PDF_TARGET}")
+    print(f"Wrote {hashed_target}")
+    print(f"SHA256 {digest.upper()}")
     print(f"Wrote {DOCX_TARGET}")
 
 

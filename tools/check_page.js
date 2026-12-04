@@ -4,6 +4,7 @@ const crypto = require("crypto");
 const html = fs.readFileSync("index.html", "utf8");
 const securityHtml = fs.readFileSync("security.html", "utf8");
 const evidenceHtml = fs.readFileSync("evidence.html", "utf8");
+const securityMd = fs.readFileSync("SECURITY.md", "utf8");
 const publicHtml = fs.readFileSync("public/index.html", "utf8");
 const resumeSource = fs.readFileSync("resume/Meidie_Fei_Cyber_Security_Resume.md", "utf8");
 const artifactManifest = JSON.parse(fs.readFileSync("artifact-manifest.json", "utf8"));
@@ -19,17 +20,30 @@ for (const script of scripts) {
   new Function(script);
 }
 
+const fileHash12 = (filePath) =>
+  crypto.createHash("sha256").update(fs.readFileSync(filePath)).digest("hex").slice(0, 12);
+
+const casebookCssVersion = fileHash12("assets/casebook.css");
+const siteJsVersion = fileHash12("assets/site.js");
+const resumeArtifact = artifactManifest.artifacts.find((artifact) => artifact.id === "resume-pdf");
+const currentResumeFilename = resumeArtifact ? resumeArtifact.path.split("/").pop() : "";
+
 const refs = [...publicCopy.matchAll(/(?:src|href)="(assets\/[^"]+)"/g)]
   .map((match) => match[1].split(/[?#]/)[0]);
 const deployAssets = [
   "favicon.jpg",
   "linkedin-featured-portfolio.png",
   "Meidie_Fei_Cyber_Security_Resume-db71f281ed7b.pdf",
+  currentResumeFilename,
   "Meidie_Fei_Cyber_Security_Resume.pdf",
   "site.css",
+  "casebook.css",
   "site.js",
+  "screenshot-phishanalyze.png",
   "screenshot-payshield.png",
+  "screenshot-rmm-hunter.png",
   "screenshot-securevote.png",
+  "screenshot-cryptotoolkit.png",
 ];
 const missing = [...new Set(refs)].filter((ref) => !fs.existsSync(ref));
 const requiredFiles = [
@@ -46,42 +60,58 @@ const requiredFiles = [
 const missingRequired = requiredFiles.filter((ref) => !fs.existsSync(ref));
 const requiredSnippets = [
   [html, 'href="security.html"', "index security policy link"],
-  [html, 'href="evidence.html"', "index evidence health link"],
-  [html, "Report an issue", "index security report link"],
-  [html, "Graduate Security Engineer", "index single target role"],
-  [html, "Current Australian work rights under Student visa conditions", "index concise work-right status"],
-  [html, "Available for graduate roles from December 2026", "index graduate availability"],
-  [html, "15-25 hours per week", "index current availability"],
-  [html, "99%+ accuracy", "index paid-work outcome"],
-  [html, "Housekeeping Attendant, Shadow Play by Peppers", "index current employer and role"],
+  [html, 'href="evidence.html">Project checks', "index project checks link"],
+  [html, "IT support, service desk, QA and technical internship", "index current target roles"],
+  [html, "Student visa (subclass 500)", "index concise visa category"],
+  [html, "Program completed 30 November 2026", "index RMIT formal program completion date"],
+  [html, "<dt>Full-time availability</dt>", "index current availability"],
+  [html, "Work is subject to current visa conditions", "index work rights distinct from availability"],
+  [html, "two weeks after an offer", "index transition separate from availability"],
+  [html, "Fixed Excel annual reports and dashboards", "index supported paid-work evidence"],
+  [html, "<h3>Shadow Play by Peppers</h3>", "index current employer"],
+  [html, '<p class="experience-role">Houseperson</p>', "index current role"],
   [html, "March 2026 - Present", "index current role start month"],
+  [html, "<h3>Cynch Security</h3>", "index Cynch employer"],
+  [html, "Software Development Intern · Supervised RMIT industry project", "index supervised Cynch internship"],
+  [html, "CAVI In-Cabin AI Demo", "index CAVI team prototype"],
+  [html, "Simulated signals only. No real vehicle control or production integration.", "index CAVI prototype boundary"],
+  [html, "assets/screenshot-phishanalyze.png", "index PhishAnalyze real screenshot"],
+  [html, "assets/screenshot-rmm-hunter.png", "index RMM Hunter real screenshot"],
+  [html, "assets/screenshot-securevote.png", "index SecureVote real screenshot"],
+  [html, "assets/screenshot-cryptotoolkit.png", "index CryptoToolkit real screenshot"],
   [html, "async analyser orchestration", "index phishing validation"],
   [html, "signed STIX/Sigma export integrity", "index phishing export validation"],
   [html, "Current v0.3.4 public build is an unsigned historical beta", "index RMM trust boundary"],
   [html, "concurrent voting", "index SecureVote concurrency validation"],
   [html, "fail-closed deployment behaviour", "index SecureVote fail-closed validation"],
-  [html, "A graduate team, not a solo-expert title.", "index entry-level role calibration"],
-  [html, '<link rel="stylesheet" href="assets/site.css?v=9fba616b02a8">', "index versioned stylesheet"],
-  [html, '<script src="assets/site.js?v=47d602a8acaf" defer></script>', "index versioned script"],
-  [html, 'Meidie_Fei_Cyber_Security_Resume-db71f281ed7b.pdf', "index content-addressed resume"],
-  [publicHtml, "Graduate Security Engineer", "public index single target role"],
-  [publicHtml, "Current Australian work rights under Student visa conditions", "public index work-right status"],
-  [resumeSource, "Housekeeping Attendant, Shadow Play by Peppers | March 2026 - Present", "resume current employer, role, and dates"],
+  [html, "What I’m looking for", "index entry-level role calibration"],
+  [html, `<link rel="stylesheet" href="assets/casebook.css?v=${casebookCssVersion}">`, "index versioned editorial theme"],
+  [html, `<script src="assets/site.js?v=${siteJsVersion}" defer></script>`, "index versioned script"],
+  [html, currentResumeFilename, "index content-addressed resume"],
+  [publicHtml, "IT Support &amp; Cyber Security", "public index current target roles"],
+  [publicHtml, "Student visa (subclass 500)", "public index visa category"],
+  [resumeSource, "Houseperson, Shadow Play by Peppers | March 2026 - Present", "resume current employer, role, and dates"],
+  [resumeSource, "Program completed 30 November 2026", "resume RMIT formal completion date"],
+  [resumeSource, "work is subject to current visa conditions", "resume availability distinct from work rights"],
   [resumeSource, "regression coverage for async analyser orchestration", "resume phishing validation wording"],
   [resumeSource, "regression coverage for access control, concurrent voting", "resume SecureVote validation wording"],
+  [securityHtml, "Email a security report", "security report action"],
   [securityHtml, "Artifact integrity and signing", "security artifact section"],
   [securityHtml, "artifact-manifest.json", "security artifact manifest link"],
-  [securityHtml, "Meidie_Fei_Cyber_Security_Resume-db71f281ed7b.pdf", "security content-addressed resume"],
+  [securityHtml, currentResumeFilename, "security content-addressed resume"],
+  [securityHtml, resumeArtifact ? resumeArtifact.sha256 : "", "security page resume sha256 matches manifest"],
+  [securityMd, currentResumeFilename, "SECURITY.md content-addressed resume"],
+  [securityMd, resumeArtifact ? resumeArtifact.sha256 : "", "SECURITY.md resume sha256 matches manifest"],
   [securityHtml, "mailto:meidie@mdpstudio.com.au", "security contact mailto"],
   [securityHtml, "The portfolio resume PDF is unsigned", "resume unsigned disclosure"],
   [securityHtml, "Current public Windows builds are unsigned beta artifacts", "RMM unsigned disclosure"],
   [securityHtml, "not operating-system code signing or cryptographic certification", "AES signing boundary"],
-  [evidenceHtml, "Portfolio evidence should expire loudly", "evidence methodology heading"],
+  [evidenceHtml, '<h1 id="page-title">Project checks</h1>', "project checks heading"],
   [evidenceHtml, "reports/evidence-freshness.md", "evidence Markdown report link"],
   [evidenceHtml, "evidence-registry.json", "evidence registry link"],
 ];
 const missingSnippets = requiredSnippets
-  .filter(([content, snippet]) => !content.includes(snippet))
+  .filter(([content, snippet]) => !snippet || !content.includes(snippet))
   .map(([, , label]) => label);
 const staleSnippets = [
   "Security projects recruiters can open, test, and review.",
@@ -104,6 +134,19 @@ const staleSnippets = [
   "Housekeeping attendant, Shadow Play by Peppers",
   "Mar 2026 - present",
   "Meidie_Fei_Cyber_Security_Resume.pdf?v=",
+  "Available for graduate roles from December 2026",
+  "15-25 hours per week",
+  "99%+",
+  "80-120 orders",
+  "completing the final semester",
+  "Housekeeping Attendant, Shadow Play by Peppers",
+  "Course requirements completed October 2026",
+  "course requirements completed October 2026",
+  "All-day availability from November",
+  "vw-cavi-car-brain-prototype",
+  "cavi-dgx-",
+  "MDP-Studio/ChatBot",
+  "65 Coventry",
 ]
   .filter((snippet) => html.includes(snippet))
   .map((snippet) => `stale homepage copy remains: ${snippet}`);
@@ -115,13 +158,21 @@ staleSnippets.push(
     "1,384 tests",
     "243-test collection",
     "239 passing locally",
+    "99%+",
+    "80-120 orders",
+    "1 December 2026",
+    "Thursday to Sunday",
+    "completing the final semester",
+    "Housekeeping Attendant, Shadow Play by Peppers",
+    "Course requirements completed October 2026",
+    "All-day availability from November",
+    "65 Coventry",
   ]
     .filter((snippet) => resumeSource.includes(snippet))
     .map((snippet) => `stale resume copy remains: ${snippet}`),
 );
 
 const manifestErrors = [];
-const resumeArtifact = artifactManifest.artifacts.find((artifact) => artifact.id === "resume-pdf");
 if (!resumeArtifact) {
   manifestErrors.push("artifact manifest missing resume-pdf");
 } else if (!resumeArtifact.path || !fs.existsSync(resumeArtifact.path)) {

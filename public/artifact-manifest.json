@@ -1,6 +1,6 @@
 {
   "schemaVersion": "meidie-security-portfolio.artifact-manifest.v1",
-  "generatedAt": "2026-08-21T14:28:13Z",
+  "generatedAt": "2026-12-04T13:05:00Z",
   "maxAgeDays": 45,
   "site": "https://meidie.mdpstudio.com.au",
   "policy": "https://meidie.mdpstudio.com.au/security",
@@ -8,15 +8,15 @@
     {
       "id": "resume-pdf",
       "type": "resume",
-      "name": "Meidie Fei Graduate Security Engineer Resume",
-      "path": "assets/Meidie_Fei_Cyber_Security_Resume-db71f281ed7b.pdf",
-      "url": "https://meidie.mdpstudio.com.au/assets/Meidie_Fei_Cyber_Security_Resume-db71f281ed7b.pdf",
-      "sha256": "DB71F281ED7BAEB99CFAC66B115B1F2B31C630663E95D29D228D2889A09B68BD",
+      "name": "Meidie Fei IT Support, Junior Cyber Security, and QA Resume",
+      "path": "assets/Meidie_Fei_Cyber_Security_Resume-164d43c0c186.pdf",
+      "url": "https://meidie.mdpstudio.com.au/assets/Meidie_Fei_Cyber_Security_Resume-164d43c0c186.pdf",
+      "sha256": "164D43C0C186D223D61D6FA98BDC19E4658CC1F85656D1CBEB902248408010E5",
       "mimeType": "application/pdf",
       "signingStatus": "checksum-only-unsigned",
       "disclosure": "The portfolio resume PDF is unsigned. Its published SHA-256 checksum supports byte-for-byte comparison but does not authenticate its origin or signer.",
       "disclosureUrl": "https://meidie.mdpstudio.com.au/security",
-      "provenance": "Generated from resume/Meidie_Fei_Cyber_Security_Resume.md and published from this repository."
+      "provenance": "Generated from resume/Meidie_Fei_Cyber_Security_Resume.md for this site build."
     },
     {
       "id": "rmm-hunter-releases",

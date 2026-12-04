@@ -2,3 +2,7 @@
 *.jpg binary
 *.pdf binary
 *.png binary
+assets/casebook.css text eol=lf
+assets/site.js text eol=lf
+public/assets/casebook.css text eol=lf
+public/assets/site.js text eol=lf

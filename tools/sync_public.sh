@@ -36,11 +36,16 @@ for asset in \
   favicon.jpg \
   linkedin-featured-portfolio.png \
   Meidie_Fei_Cyber_Security_Resume-db71f281ed7b.pdf \
+  Meidie_Fei_Cyber_Security_Resume-164d43c0c186.pdf \
   Meidie_Fei_Cyber_Security_Resume.pdf \
   site.css \
+  casebook.css \
   site.js \
+  screenshot-phishanalyze.png \
   screenshot-payshield.png \
-  screenshot-securevote.png
+  screenshot-rmm-hunter.png \
+  screenshot-securevote.png \
+  screenshot-cryptotoolkit.png
 do
   cp "$ROOT/assets/$asset" "$STAGE/assets/$asset"
 done

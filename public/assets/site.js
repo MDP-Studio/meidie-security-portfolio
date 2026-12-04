@@ -30,9 +30,16 @@
           observer.unobserve(entry.target);
         });
       },
-      { rootMargin: "0px 0px -8%", threshold: 0.08 },
+      { rootMargin: "120px 0px 120px 0px", threshold: 0.01 },
     );
 
-    reveals.forEach((item) => observer.observe(item));
+    reveals.forEach((item) => {
+      const rect = item.getBoundingClientRect();
+      if (rect.top < window.innerHeight + 120) {
+        item.classList.add("is-visible");
+      } else {
+        observer.observe(item);
+      }
+    });
   }
 })();

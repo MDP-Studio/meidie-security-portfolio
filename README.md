@@ -1,6 +1,6 @@
 # Meidie Fei Portfolio
 
-Standalone recruiter-focused portfolio for Graduate Security Engineer opportunities. The public positioning is deliberately narrow: detection engineering, security automation, secure software, paid-work evidence, current work rights, availability, and directly reviewable project boundaries.
+Recruiter-focused engineering portfolio for junior cyber security, IT support and QA roles. The homepage features PhishAnalyze and links to real demos and tests. The public résumé downloads directly from the header.
 
 Live URL: <https://meidie.mdpstudio.com.au>
 
@@ -8,15 +8,15 @@ Historical Netlify fallback: <https://meidie-security-portfolio.netlify.app>
 
 ## Files
 
-- `index.html` - recruiter-only Graduate Security Engineer portfolio homepage.
-- `assets/site.css` - shared candidate-dossier visual system for the homepage and policy pages.
+- `index.html` - recruiter-focused engineering portfolio homepage.
+- `assets/casebook.css` - responsive casebook theme for the homepage and supporting pages.
 - `assets/site.js` - progressive reading indicator, current-year text, and reduced-motion-aware reveals.
 - `SECURITY.md` - public vulnerability-reporting policy and artifact-integrity notes.
 - `security.html` - deployable web version of the security policy.
 - `artifact-manifest.json` - machine-readable artifact integrity and provenance surface.
 - `evidence-registry.json` - reviewed project, policy, release, commit, and signing/provenance disclosure sources with a 45-day review window.
-- `evidence.html` - public evidence-freshness methodology and report entry point.
-- `reports/evidence-freshness.*` - latest live Markdown and JSON snapshot generated at deployment time.
+- `evidence.html` - project-checks guide with a dated report and optional technical details.
+- `reports/evidence-freshness.*` - dated Markdown and JSON snapshot shipped with the site.
 - `.well-known/security.txt` - machine-readable security contact surface.
 - `robots.txt` and `sitemap.xml` - crawler entry points for the public portfolio and security contact surface.
 - `assets/` - project screenshots, favicon, and downloadable resume assets.
@@ -64,7 +64,7 @@ credentials, tokens, cookies, query strings, or private repository data.
 Run the checker locally:
 
 ```bash
-node --test tests/evidence_freshness.test.js
+node --test tests/evidence_freshness.test.js tests/portfolio_content.test.js
 node tools/check_evidence_freshness.js
 bash tools/sync_public.sh
 node tools/check_page.js
@@ -108,7 +108,8 @@ Public discovery surfaces:
 
 ## Updating Resume Files
 
-The page links to:
+The header on each page links to the content-addressed PDF in `artifact-manifest.json`.
+The unversioned filename remains a compatibility alias:
 
 - `assets/Meidie_Fei_Cyber_Security_Resume.pdf`
 

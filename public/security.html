@@ -3,147 +3,83 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#122019">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#faf8f2">
   <meta name="description" content="Private vulnerability reporting scope, safe testing rules, and artifact integrity references for Meidie Fei's public portfolio.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Security Policy | Meidie Fei">
-  <meta property="og:description" content="A clear private reporting path, safe-testing boundary, and artifact trust disclosures for Meidie Fei's portfolio.">
+  <meta property="og:description" content="How to report an issue and verify a portfolio download.">
   <meta property="og:url" content="https://meidie.mdpstudio.com.au/security">
   <link rel="canonical" href="https://meidie.mdpstudio.com.au/security">
   <title>Security Policy | Meidie Fei</title>
   <link rel="icon" href="assets/favicon.jpg" type="image/jpeg">
-  <link rel="stylesheet" href="assets/site.css?v=9fba616b02a8">
-  <script src="assets/site.js?v=47d602a8acaf" defer></script>
+  <link rel="stylesheet" href="assets/casebook.css?v=9368365ac79f">
+  <script src="assets/site.js?v=798253a74256" defer></script>
 </head>
 <body id="top" class="policy-body">
-  <a class="skip-link" href="#main">Skip to security policy</a>
-  <div class="reading-progress" data-reading-progress aria-hidden="true"></div>
-
+  <a class="skip-link" href="#main">Skip to main content</a>
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="wordmark" href="index.html" aria-label="Return to Meidie Fei portfolio">
-        <span class="wordmark-mark" aria-hidden="true">MF</span>
-        <span>Meidie Fei</span>
-      </a>
+      <a class="wordmark" href="index.html" aria-label="Return to Meidie Fei portfolio">Meidie Fei</a>
       <nav class="primary-nav" aria-label="Security policy navigation">
-        <a href="index.html#work">Work</a>
-        <a href="evidence.html">Evidence</a>
-        <a href="SECURITY.md">Markdown</a>
-        <a href="index.html#contact">Contact</a>
+        <a href="index.html#projects">Work</a>
+        <a href="evidence.html">Project checks</a>
       </nav>
-      <a class="header-resume" href="index.html">Portfolio</a>
+      <a class="header-resume" href="assets/Meidie_Fei_Cyber_Security_Resume-164d43c0c186.pdf" download="Meidie_Fei_Cyber_Security_Resume.pdf">Résumé PDF</a>
     </div>
   </header>
 
-  <main id="main" class="policy-main">
-    <section class="policy-hero" aria-labelledby="page-title">
-      <div class="shell policy-hero-inner">
-        <div class="policy-hero-copy reveal">
-          <p class="eyebrow">Security policy</p>
-          <h1 id="page-title">Report security issues privately.</h1>
-          <p>This policy gives visitors and security researchers a clear reporting path without implying enterprise SOC, compliance, or bug-bounty coverage.</p>
-        </div>
-        <aside class="policy-aside reveal">
-          <small>Preferred channel</small>
-          <strong>One private email with the smallest useful proof.</strong>
-        </aside>
+  <main id="main" class="policy-main" tabindex="-1">
+    <section class="candidate-hero" aria-labelledby="page-title">
+      <div class="shell candidate-intro">
+        <h1 id="page-title">Report a security issue</h1>
+        <p class="candidate-summary">If you find a security issue on this portfolio or in a file it hosts, please email me privately.</p>
+        <a class="button primary" href="mailto:meidie@mdpstudio.com.au?subject=%5BSecurity%5D%20report%3A%20Meidie%20portfolio">Email a security report</a>
       </div>
     </section>
 
     <div class="shell policy-content">
-      <div class="policy-layout">
-        <nav class="policy-toc" aria-label="On this page">
-          <a href="#contact-channel">Contact</a>
-          <a href="#scope">Scope</a>
-          <a href="#include">What to include</a>
-          <a href="#testing">Safe testing</a>
-          <a href="#integrity">Artifact integrity</a>
-          <a href="#claims">Claims boundary</a>
-        </nav>
+      <article class="policy-article">
+        <section class="prose-section" id="contact-channel">
+          <h2>What to include</h2>
+          <ul id="include">
+            <li>The affected page or file and what you observed.</li>
+            <li>The likely impact, with a screenshot if useful. Remove credentials or personal data before sending.</li>
+            <li>Whether any data may have been accessed or changed.</li>
+          </ul>
+          <p>Please keep the report private while it is reviewed.</p>
+        </section>
 
-        <article>
-          <section class="prose-section reveal" id="contact-channel">
-            <h2>Private reporting channel</h2>
-            <div class="policy-callout">
-              <p><strong>Contact:</strong> <a href="mailto:meidie@mdpstudio.com.au?subject=%5BSecurity%5D%20report%3A%20Meidie%20portfolio">meidie@mdpstudio.com.au</a></p>
-              <p><strong>Suggested subject:</strong> <code>[Security] report: Meidie portfolio</code></p>
-            </div>
-            <div class="resource-list">
-              <a class="resource-link" href="mailto:meidie@mdpstudio.com.au?subject=%5BSecurity%5D%20report%3A%20Meidie%20portfolio"><strong>Report a security issue</strong><span>Email privately ↗</span></a>
-              <a class="resource-link" href=".well-known/security.txt"><strong>security.txt</strong><span>Machine-readable contact ↗</span></a>
-              <a class="resource-link" href="artifact-manifest.json"><strong>Artifact manifest</strong><span>Hashes and trust state ↗</span></a>
-              <a class="resource-link" href="evidence.html"><strong>Evidence health</strong><span>Freshness methodology ↗</span></a>
-            </div>
-          </section>
+        <section class="prose-section" id="scope">
+          <h2>Which systems this covers</h2>
+          <p>This applies to the public portfolio and its published files. Use a linked project’s own reporting policy for issues in that project. Third-party platforms, private systems, and accounts are out of scope.</p>
+          <p id="testing">Only use your own session and test data. Do not run high-volume scans, access private data, or disrupt a service. Stop and report it if you encounter private data or credentials.</p>
+        </section>
 
-          <section class="prose-section reveal" id="scope">
-            <h2>Scope</h2>
-            <h3>In scope</h3>
-            <ul>
-              <li>The static portfolio site at <a href="https://meidie.mdpstudio.com.au">meidie.mdpstudio.com.au</a>.</li>
-              <li>Public assets published from this repository, including the downloadable resume PDF.</li>
-              <li>Public project links shown from the portfolio when the linked project is owned by Meidie Fei or a named collaborator.</li>
-            </ul>
-            <h3>Out of scope</h3>
-            <ul>
-              <li>Third-party platforms such as GitHub, Cloudflare, Netlify, LinkedIn, and other external services.</li>
-              <li>Private infrastructure, private repositories, email accounts, personal records, or payment accounts.</li>
-              <li>Social engineering, phishing, physical attacks, spam, denial of service, credential stuffing, or attempts to access private data.</li>
-            </ul>
-          </section>
+        <details class="project-evidence prose-section" id="integrity">
+          <summary>Checksums and technical references</summary>
+          <h2>Artifact integrity and signing</h2>
+          <h3>Portfolio résumé</h3>
+          <p><a href="assets/Meidie_Fei_Cyber_Security_Resume-164d43c0c186.pdf" download="Meidie_Fei_Cyber_Security_Resume.pdf">Download the portfolio PDF</a> or open the <a href="artifact-manifest.json">file manifest</a>.</p>
+          <p><strong>SHA-256:</strong> <code data-resume-sha>164D43C0C186D223D61D6FA98BDC19E4658CC1F85656D1CBEB902248408010E5</code></p>
+          <p>The portfolio resume PDF is unsigned. Its published SHA-256 checksum supports byte-for-byte comparison but does not authenticate its origin or signer.</p>
 
-          <section class="prose-section reveal" id="include">
-            <h2>What to include</h2>
-            <ul>
-              <li>The affected URL, repository, or artifact.</li>
-              <li>Minimal reproduction steps and the expected impact.</li>
-              <li>Relevant screenshots or logs with secrets removed.</li>
-              <li>Whether you believe any data was accessed or changed.</li>
-            </ul>
-          </section>
-
-          <section class="prose-section reveal" id="testing">
-            <h2>Safe testing</h2>
-            <ul>
-              <li>Use your own browser session and test data.</li>
-              <li>Keep proof-of-concept steps minimal and reversible.</li>
-              <li>Stop and report immediately if you encounter private data, credentials, or an account boundary.</li>
-              <li>Do not run high-volume automated scans against the portfolio or linked demos.</li>
-            </ul>
-          </section>
-
-          <section class="prose-section reveal" id="integrity">
-            <h2>Artifact integrity and signing</h2>
-            <h3>Portfolio résumé</h3>
-            <p><a href="assets/Meidie_Fei_Cyber_Security_Resume-db71f281ed7b.pdf">Download the published PDF</a> or inspect the machine-readable <a href="artifact-manifest.json">artifact-manifest.json</a>.</p>
-            <p><strong>SHA-256:</strong> <code data-resume-sha>DB71F281ED7BAEB99CFAC66B115B1F2B31C630663E95D29D228D2889A09B68BD</code></p>
-            <div class="policy-callout"><p>The portfolio resume PDF is unsigned. Its published SHA-256 checksum supports byte-for-byte comparison but does not authenticate its origin or signer.</p></div>
-
-            <h3>RMM Hunter releases</h3>
-            <p><a href="https://github.com/MDP-Studio/rmm-hunter/releases">Review the public release page</a>. Current public Windows builds are unsigned beta artifacts unless a release page says otherwise.</p>
-
-            <h3>AES Secure Vault releases</h3>
-            <p><a href="https://github.com/MDP-Studio/AES-256-GCM-Python-Tool/releases">Review the public release page</a>. AES Secure Vault publishes checksums, SBOMs, and attestations; these are provenance evidence, not operating-system code signing or cryptographic certification.</p>
-
-            <p>When future artifacts are code-signed, checksum-published, or detached-signature-published, this policy should link to the release, checksum, signing identity, and verification steps.</p>
-          </section>
-
-          <section class="prose-section reveal" id="claims">
-            <h2>Security claims boundary</h2>
-            <p>The portfolio demonstrates practical security engineering, documentation, and deployment habits. It does not claim SOC 2, ISO 27001, PCI DSS, formal penetration-test attestation, or continuous monitoring coverage unless a separate project page provides verified evidence.</p>
-          </section>
-        </article>
-      </div>
+          <h3>Project releases</h3>
+          <p><a href="https://github.com/MDP-Studio/rmm-hunter/releases">RMM Hunter</a>: Current public Windows builds are unsigned beta artifacts unless a release page says otherwise.</p>
+          <p><a href="https://github.com/MDP-Studio/AES-256-GCM-Python-Tool/releases">AES Secure Vault</a>: AES Secure Vault publishes checksums, SBOMs, and attestations; these are provenance evidence, not operating-system code signing or cryptographic certification.</p>
+          <p id="claims">The portfolio does not claim formal security certification, penetration-test attestation or continuous monitoring.</p>
+          <p><a href="SECURITY.md">Full reporting policy</a> · <a href=".well-known/security.txt">security.txt</a></p>
+        </details>
+      </article>
     </div>
   </main>
 
   <footer class="site-footer">
     <div class="shell footer-inner">
-      <span>© <span data-current-year>2026</span> Meidie Fei · Security policy</span>
+      <span>&copy; <span data-current-year>2026</span> Meidie Fei / Security policy</span>
       <nav class="footer-links" aria-label="Footer navigation">
         <a href="index.html">Portfolio</a>
-        <a href="evidence.html">Evidence health</a>
-        <a href="SECURITY.md">Markdown policy</a>
+        <a href="evidence.html">Project checks</a>
       </nav>
     </div>
   </footer>

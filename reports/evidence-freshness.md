@@ -1,9 +1,9 @@
 # Portfolio Evidence Freshness Report
 
-- Checked at: 2026-08-21T14:31:55.461Z
-- Mode: live
+- Checked at: 2026-12-04T14:54:03.339Z
+- Mode: release preflight (portfolio bundle checked locally; other sources checked live)
 - Projects and artifact groups: 9
-- Findings: 0 errors, 1 warnings (1 accepted risk, 0 actionable)
+- Findings: 0 errors, 0 warnings (0 accepted risk, 0 actionable)
 
 Reports include only public URLs, HTTP status classes, and commit prefixes. Response bodies, headers, credentials, tokens, and URL query strings are never included.
 
@@ -12,20 +12,18 @@ Reports include only public URLs, HTTP status classes, and commit prefixes. Resp
 | Project | Links | Commit reference | Security policy | Artifact trust |
 | --- | ---: | --- | --- | --- |
 | PhishAnalyze and PayShield | 4/4 | current (be18a255d55b) | present | not-applicable |
-| RMM Hunter | 5/5 | current (b6a52f748bbf) | present | unsigned-disclosed |
-| SecureVote | 2/2 | current (c32ac3c9e635) | present | not-applicable |
-| CryptoToolkit | 4/4 | current (7dfbfde032ee) | present | not-applicable |
+| RMM Hunter | 5/5 | current (91e85a1a75cb) | present | unsigned-disclosed |
+| SecureVote | 2/2 | current (646512f311c3) | present | not-applicable |
+| CryptoToolkit | 4/4 | current (d04c71dc174f) | present | not-applicable |
 | AES Secure Vault | 6/6 | current (fe8e37363b4e) | present | attested-not-code-signed |
-| Cloudflare DNS Action | 1/1 | current (fe80d148e9b8) | missing, accepted risk until 2026-08-31 | not-applicable |
-| Cyber Command Center | 3/3 | current (ebe3b58c3a7d) | present | not-applicable |
-| Meidie Fei Portfolio | 10/10 | observed 0d2b708179ee | present | checksum-only-unsigned |
+| Cloudflare DNS Action | 2/2 | current (b5a4dded5aa0) | present | not-applicable |
+| Cyber Command Center | 3/3 | current (ecc4a95bfac8) | present | not-applicable |
+| Meidie Fei Portfolio | 10/10 | observed 6f9011812220 | present | checksum-only-unsigned |
 | Portfolio artifacts | 6/6 | not tracked | not-applicable | manifest |
 
 ## Findings
 
-| Severity | Project | Check | Evidence |
-| --- | --- | --- | --- |
-| WARNING (accepted risk until 2026-08-31) | cloudflare-dns-action | security-policy | No SECURITY.md policy was found (recommended). Accepted risk owned by Portfolio maintainers until 2026-08-31: Cloudflare DNS Action was explicitly excluded from this remediation slice. Reassess the repository policy gap before this date. (https://github.com/MDP-Studio/cf-dns-action) |
+No freshness findings were detected.
 
 ## Interpretation
 
