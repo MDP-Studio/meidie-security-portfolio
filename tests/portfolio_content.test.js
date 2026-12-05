@@ -218,6 +218,23 @@ test("the headers are name-only and the location preference is city-neutral", ()
   assert.doesNotMatch(roleFit, /\bPerth\b/i);
 });
 
+test("fragment targets keep native focus and mark headings instead of outlining sections", () => {
+  const theme = read("assets/casebook.css");
+  assert.match(theme, /:is\(main, section, article\)\[tabindex="-1"\]:focus\s*\{\s*outline:\s*none;/);
+  assert.match(theme, /:is\(a, summary\):focus-visible\s*\{\s*outline:\s*3px/);
+  assert.match(theme, /#main:focus-visible #page-title/);
+  assert.doesNotMatch(theme, /#main:focus-visible[^{}]*#hero-title/);
+  assert.match(theme, /text-decoration-line:\s*underline/);
+  for (const [fragment, heading] of [["projects", "projects-title"], ["experience", "experience-title"], ["fit", "fit-title"], ["contact", "contact-title"]]) {
+    assert.ok(home.includes(`id="${fragment}" aria-labelledby="${heading}" tabindex="-1"`));
+    assert.ok(theme.includes(`#${fragment}:focus-visible #${heading}`));
+  }
+  for (const page of [home, security, evidence]) {
+    assert.match(page, /<a class="skip-link" href="#main">/);
+    assert.match(page, /<main id="main"(?: [^>]*)? tabindex="-1">/);
+  }
+});
+
 test("each main project uses a native keyboard-operable evidence disclosure", () => {
   const disclosures = [...home.matchAll(/<details class="project-evidence">([\s\S]*?)<\/details>/g)];
   assert.equal(disclosures.length, 4);
