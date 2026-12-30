@@ -22,8 +22,8 @@ jobs:
         with:
           node-version: 24
 
-      - name: Test evidence freshness checker
-        run: node --test tests/evidence_freshness.test.js
+      - name: Test portfolio content and evidence checker
+        run: node --test tests/evidence_freshness.test.js tests/portfolio_content.test.js
 
       - name: Check live public evidence
         run: |

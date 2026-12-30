@@ -100,25 +100,52 @@ test("each main project keeps public source links visible and its scope limits i
       assert.doesNotMatch(project, /<img\b/);
     }
   });
-  assert.match(projects[0], /not paid client delivery|not a production detection guarantee/i);
+  assert.match(projects[0], /portfolio prototype[\s\S]*cannot authorise payments and offers no production detection guarantee/i);
   assert.match(projects[1], /unsigned historical beta/);
   assert.match(projects[2], /Started as an RMIT team project/);
   assert.match(projects[2], /not a production election service/);
   assert.match(projects[3], /not constant-time/);
 });
 
-test("the compact intro leads to PhishAnalyze with evidence links and its screenshot outside the disclosure", () => {
+test("the hero and product viewer show the actual work even without JavaScript", () => {
   assert.deepEqual(projectArticles.map(([, id]) => id), ["phishanalyze", "rmm-hunter", "securevote", "cryptotoolkit"]);
   const intro = home.match(/<section class="candidate-hero"[^>]*>([\s\S]*?)<\/section>/)[1];
-  const feature = projectArticles[0][2];
-  const featureDetails = feature.indexOf('<details class="project-evidence">');
-  assert.match(intro, /href="https:\/\/phishanalyze\.mdpstudio\.com\.au\/"[^>]*>Open PhishAnalyze/);
-  assert.doesNotMatch(intro, /<img\b/);
-  assert.match(feature.slice(0, featureDetails), /<h2 id="projects-title">PhishAnalyze \/ PayShield<\/h2>/);
-  assert.match(feature.slice(0, featureDetails), /href="https:\/\/phishanalyze\.mdpstudio\.com\.au\//);
-  assert.match(feature.slice(0, featureDetails), /href="https:\/\/github\.com\/MDP-Studio\/Automated-Phishing-Detection\/blob\/main\/tests\/integration\/test_full_pipeline\.py"/);
-  assert.match(feature.slice(0, featureDetails), /href="https:\/\/payshield\.mdpstudio\.com\.au\//);
-  assert.match(feature.slice(feature.indexOf("</details>")), /src="assets\/screenshot-phishanalyze\.png"/);
+  assert.match(intro, /href="#projects">View projects/);
+  assert.match(home, /id="projects"/);
+  assert.match(intro, /<svg class="machine"/);
+  const feature = projectArticles[0][2].replace(/<details[\s\S]*?<\/details>/, "");
+  assert.match(feature, /<h3>PhishAnalyze<\/h3>/);
+  assert.match(feature, /class="case-controls"[^>]* hidden>/);
+  for (const [id, label] of [["phish-view", "PhishAnalyze"], ["pay-view", "PayShield"]]) {
+    const src = "assets/screenshot-phishanalyze.png";
+    assert.ok(feature.includes('aria-controls="' + id + '">' + label + '</button>'));
+    const figure = feature.split('id="' + id + '">')[1].split("</figure>")[0];
+    if (id === "pay-view") {
+      assert.match(figure, /synthetic emails/);
+      assert.match(figure, /Routine invoice <code>SAFE[\s\S]*Bank details changed <code>VERIFY[\s\S]*skip approval <code>DO_NOT_PAY/);
+      assert.doesNotMatch(figure, /<img/);
+      continue;
+    }
+    assert.ok(figure.includes('href="' + src + '"') && figure.includes('src="' + src + '"'));
+    assert.ok(fs.existsSync(path.join(root, src)));
+  }
+});
+
+test("the public work and evidence monitor share working alternatives to disconnected demo servers", () => {
+  const registry = JSON.parse(read("evidence-registry.json"));
+  const urls = registry.projects.flatMap(project => project.surfaces.map(surface => surface.url));
+  for (const page of [home, security, evidence, ...urls]) {
+    assert.doesNotMatch(page, /https:\/\/(?:phishanalyze|payshield|rmmhunter|ctool|c3)\.mdpstudio\.com\.au/);
+  }
+  for (const proof of ["test_full_pipeline.py", "test_payment_relevance.py", "test_rules.py",
+    "test_auth_session_security.py", "cloudflare.test.ts", "https://mdpstudio.com.au/en#contact",
+    "https://mdpstudio.com.au/trust/"]) {
+    const url = urls.find(entry => entry.includes(proof));
+    assert.ok(url && home.includes('href="' + url + '"'), proof);
+  }
+  for (const product of ["phishanalyze", "payshield", "rmm-hunter", "cryptotoolkit"]) {
+    assert.ok(urls.includes(registry.portfolio + "/assets/screenshot-" + product + ".png"));
+  }
 });
 
 test("compact project links are visible while deeper evidence and optional screenshots stay collapsed", () => {

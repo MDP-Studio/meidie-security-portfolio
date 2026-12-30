@@ -223,6 +223,22 @@ test("live requester rejects a redirect to a non-public destination", async () =
   assert.deepEqual(requested, ["https://github.com/example"]);
 });
 
+test("the contact domain is permitted but unrelated and retired subdomains are blocked before DNS", async () => {
+  const resolved = [];
+  const request = createLiveRequester({
+    resolveHostname: async hostname => {
+      resolved.push(hostname);
+      return [{ address: "93.184.216.34", family: 4 }];
+    },
+    fetchImpl: async () => new Response("contact"),
+  });
+  await request("https://mdpstudio.com.au/en");
+  for (const host of ["other", "phishanalyze", "payshield", "ctool", "c3", "rmmhunter"]) {
+    await assert.rejects(request("https://" + host + ".mdpstudio.com.au/"), { name: "UnsafeUrlError" });
+  }
+  assert.deepEqual(resolved, ["mdpstudio.com.au"]);
+});
+
 test("expired registry review timestamp becomes an error", async () => {
   const registry = readFixture("evidence-registry.json");
   registry.lastReviewedAt = "2026-01-01T00:00:00Z";

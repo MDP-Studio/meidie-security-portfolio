@@ -1,7 +1,7 @@
 {
   "schemaVersion": "meidie-security-portfolio.evidence-report.v1",
-  "checkedAt": "2026-12-04T14:54:03.339Z",
-  "mode": "release preflight (portfolio bundle checked locally; other sources checked live)",
+  "checkedAt": "2026-12-30T04:00:51.634Z",
+  "mode": "live",
   "summary": {
     "error": 0,
     "warning": 0,
@@ -13,8 +13,8 @@
     {
       "id": "phishanalyze-payshield",
       "name": "PhishAnalyze and PayShield",
-      "linksChecked": 4,
-      "linksPassed": 4,
+      "linksChecked": 6,
+      "linksPassed": 6,
       "evidenceCommit": "be18a255d55b9ab10a78627d092872f6d8707b34",
       "currentCommit": "be18a255d55b9ab10a78627d092872f6d8707b34",
       "policyState": "present",
@@ -23,8 +23,8 @@
     {
       "id": "rmm-hunter",
       "name": "RMM Hunter",
-      "linksChecked": 5,
-      "linksPassed": 5,
+      "linksChecked": 6,
+      "linksPassed": 6,
       "evidenceCommit": "91e85a1a75cb5e9651faa62054405496bfffc0d8",
       "currentCommit": "91e85a1a75cb5e9651faa62054405496bfffc0d8",
       "policyState": "present",
@@ -33,8 +33,8 @@
     {
       "id": "securevote",
       "name": "SecureVote",
-      "linksChecked": 2,
-      "linksPassed": 2,
+      "linksChecked": 3,
+      "linksPassed": 3,
       "evidenceCommit": "646512f311c38429baff53c82520946b0578562b",
       "currentCommit": "646512f311c38429baff53c82520946b0578562b",
       "policyState": "present",
@@ -63,8 +63,8 @@
     {
       "id": "cloudflare-dns-action",
       "name": "Cloudflare DNS Action",
-      "linksChecked": 2,
-      "linksPassed": 2,
+      "linksChecked": 3,
+      "linksPassed": 3,
       "evidenceCommit": "b5a4dded5aa0fe085ca7bb10c2818858b89dd751",
       "currentCommit": "b5a4dded5aa0fe085ca7bb10c2818858b89dd751",
       "policyState": "present",
@@ -73,8 +73,8 @@
     {
       "id": "cyber-command-center",
       "name": "Cyber Command Center",
-      "linksChecked": 3,
-      "linksPassed": 3,
+      "linksChecked": 2,
+      "linksPassed": 2,
       "evidenceCommit": "ecc4a95bfac86ce4b0e17727570965ec7fa261a4",
       "currentCommit": "ecc4a95bfac86ce4b0e17727570965ec7fa261a4",
       "policyState": "present",
@@ -83,10 +83,10 @@
     {
       "id": "security-portfolio",
       "name": "Meidie Fei Portfolio",
-      "linksChecked": 10,
-      "linksPassed": 10,
+      "linksChecked": 12,
+      "linksPassed": 12,
       "evidenceCommit": null,
-      "currentCommit": "6f901181222002e850ba78dd752db5e0a6f883d4",
+      "currentCommit": "4ce86495d993c86e83201db8a77c8df7547e458e",
       "policyState": "present",
       "artifactTrust": "checksum-only-unsigned"
     },

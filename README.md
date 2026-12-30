@@ -1,6 +1,6 @@
 # Meidie Fei Portfolio
 
-Recruiter-focused portfolio for junior security engineering roles. The homepage features PhishAnalyze, a Python phishing detection pipeline, and links to real demos and tests. The public resume downloads directly from the header.
+Meidie Fei’s security engineering portfolio covers phishing detection, Windows triage and web infrastructure. It pairs product screenshots and synthetic PayShield results with public source code and tests. The résumé is available from the header on every page.
 
 Live URL: <https://meidie.mdpstudio.com.au>
 
@@ -10,7 +10,7 @@ Historical Netlify fallback: <https://meidie-security-portfolio.netlify.app>
 
 - `index.html` - recruiter-focused engineering portfolio homepage.
 - `assets/casebook.css` - responsive casebook theme for the homepage and supporting pages.
-- `assets/site.js` - progressive reading indicator, current-year text, and reduced-motion-aware reveals.
+- `assets/site.js` - one-time email scan, accessible project switching and current year. Both examples remain available without JavaScript.
 - `SECURITY.md` - public vulnerability-reporting policy and artifact-integrity notes.
 - `security.html` - deployable web version of the security policy.
 - `artifact-manifest.json` - machine-readable artifact integrity and provenance surface.
@@ -20,30 +20,21 @@ Historical Netlify fallback: <https://meidie-security-portfolio.netlify.app>
 - `.well-known/security.txt` - machine-readable security contact surface.
 - `robots.txt` and `sitemap.xml` - crawler entry points for the public portfolio and security contact surface.
 - `assets/` - project screenshots, favicon, and downloadable resume assets.
-- `public/` - allowlisted deployable copy used by the production nginx container.
-- `deploy/` - reproducible Coolify Dockerfile, nginx routes, security headers, and deployment contract.
+- `public/` - allowlisted deployable copy for Cloudflare Workers Static Assets.
+- `deploy/` - optional nginx fallback with its own routing and header configuration.
 - `tools/check_evidence_freshness.js` - validates live evidence or deterministic offline fixtures without logging response bodies or secrets.
 - `tools/sync_public.sh` - syncs the source HTML, crawler files, policies, manifests, evidence reports, redirects, and public assets into `public/`.
+- `tools/check_layout.js` - responsive, keyboard, motion and JavaScript fallback checks with Playwright and Chrome.
+- `tools/generate_linkedin_featured.js` - captures the homepage illustration at 1200 × 627 and updates the share image URLs.
 - `tools/generate_assets.py` - regenerates the bitmap project visuals.
 
 ## Deployment
 
-This site has no application build step. `tools/sync_public.sh` creates the
-allowlisted static bundle, then the existing Coolify compose application builds
-it with `deploy/Dockerfile` and `deploy/nginx.conf`.
-
-Current target:
-
-- Production URL: <https://meidie.mdpstudio.com.au>
-- Hosting: static nginx container managed by Coolify.
-- Public route: existing Cloudflare Tunnel for `meidie.mdpstudio.com.au`
-
-Private overlay addresses, remote paths, and container identifiers belong in the
-internal MDP deployment runbook, not this public repository.
-
-The previous Netlify site remains a rollback reference only. Do not run the old
-DNS action or reattach the production custom domain to Netlify. See
-[`DEPLOYMENT.md`](DEPLOYMENT.md) and [`deploy/README.md`](deploy/README.md).
+The static site runs on Cloudflare Workers Static Assets at
+<https://meidie.mdpstudio.com.au/>. The approved bundle contains only the files
+copied by `tools/sync_public.sh`. A GitHub push verifies that bundle. A separate
+release publishes it through the MDP deployment tooling. See [deployment notes](DEPLOYMENT.md)
+for the preflight, public checks and the optional [nginx fallback](deploy/README.md).
 
 ## GitHub Actions
 
@@ -65,10 +56,12 @@ Run the checker locally:
 
 ```bash
 node --test tests/evidence_freshness.test.js tests/portfolio_content.test.js
-node tools/check_evidence_freshness.js
+node tools/check_evidence_freshness.js --fail-on-unwaived-warning
 bash tools/sync_public.sh
 node tools/check_page.js
 ```
+
+For browser changes, run `node tools/check_layout.js` with Playwright and Chrome available. Regenerate the preview with `node tools/generate_linkedin_featured.js` before syncing if the illustrated introduction changed.
 
 The live check fails when a reviewed project commit moves and reports expected
 review work such as a recommended missing `SECURITY.md`. Registry and manifest
@@ -77,7 +70,7 @@ configured public surfaces at that moment and is not a security certification.
 
 Network checks use an explicit hostname allowlist, reject private address ranges,
 and revalidate redirects. They still rely on public DNS for the approved GitHub,
-PyPI, and portfolio hostnames. Public content markers may be compared in memory,
+PyPI, MDP Studio and portfolio hostnames. Public content markers may be compared in memory,
 but response bodies, headers, credentials, tokens, cookies, and query strings are
 never written to the reports.
 
@@ -85,11 +78,7 @@ The registry requires a published security policy for `MDP-Studio/cf-dns-action`
 Review the [current policy](https://github.com/MDP-Studio/cf-dns-action/security/policy)
 and the dated project-checks report for the observed status.
 
-The production security-header policy is kept in `deploy/nginx.conf`; the
-historical Netlify fallback mirrors it in `netlify.toml`. It includes HSTS, CSP,
-clickjacking and MIME-sniffing defenses, permissions restrictions, referrer
-policy, and cross-origin policies. Verify those headers on the custom domain after
-each production deployment rather than assuming the hosting layer applied them.
+The Cloudflare release sets the public response headers. Verify CSP, HSTS, frame and MIME restrictions, referrer and cross-origin policies on the custom domain after each release. Nginx and Netlify configuration only apply to their respective fallback hosts.
 
 ## Security Reporting
 

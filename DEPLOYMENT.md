@@ -2,12 +2,12 @@
 
 ## Current production target
 
-The portfolio is a static nginx application on the existing Coolify host.
+The portfolio is served directly by Cloudflare Workers Static Assets. Cloudflare serves the public files even when the original server is offline.
 
 - Production URL: `https://meidie.mdpstudio.com.au`
 - GitHub repository: `https://github.com/MDP-Studio/meidie-security-portfolio`
-- Hosting: static nginx container managed by Coolify
-- Routing: existing Cloudflare Tunnel for `meidie.mdpstudio.com.au`
+- Hosting: Cloudflare Workers Static Assets
+- Scope: only `meidie.mdpstudio.com.au/*`
 
 The previous Netlify site is a historical fallback. Do not run the old DNS
 action or attach the custom domain to Netlify. Exact overlay addresses, remote
@@ -19,11 +19,11 @@ deployment runbook.
 Run from the repository root:
 
 ```bash
-node --test tests/evidence_freshness.test.js
-node tools/check_evidence_freshness.js
+node --test tests/evidence_freshness.test.js tests/portfolio_content.test.js
+node tools/check_evidence_freshness.js --fail-on-unwaived-warning
+node tools/check_layout.js
 bash tools/sync_public.sh
 node tools/check_page.js
-docker run --rm -v "$PWD/deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro" nginx:1.30.3-alpine@sha256:0d3b80406a13a767339fbe2f41406d6c7da727ab89cf8fae399e81f780f814d1 nginx -t
 ```
 
 Do not deploy with unresolved evidence findings. A new content-addressed PDF
@@ -32,45 +32,14 @@ portfolio URLs against the candidate bundle, verify all other sources live, and
 label the resulting snapshot as release preflight. After cutover, rerun the
 standard live checker against the public hostname without substitutions.
 
-## Remote update pattern
+## Cloudflare release
 
-1. Copy the entire local `public/` directory to a new timestamped staging path on
-   `<coolify-host>` from the private deployment runbook.
-2. Copy `deploy/Dockerfile` and `deploy/nginx.conf` into that staged bundle.
-3. Verify the staged absolute path and required files before changing the current
-   application directory.
-4. Preserve the current remote `app` as a timestamped rollback copy.
-5. Move the staged bundle into `app`, then run:
+1. Run the checks above with Playwright and Chrome available. Verify the résumé hash and the dated public evidence report. Inspect the exact contents of `public/`.
+2. In the MDP publishing workspace, stage the `portfolio` target from that folder. Use a clean stage for each build and confirm the hostname and static asset allowlist. The current source already links to screenshots and code for offline demos.
+3. Run the Wrangler dry run, then run the site checker against the local Worker. Verify the redirect aliases, missing-file behaviour, headers and asset hashes.
+4. After approval, publish just the staged portfolio release using temporary access. Verify the live hostname and revoke the release credentials. On failure, restore the prior verified Worker version for this hostname.
 
-```bash
-cd <portfolio-compose-directory>
-docker compose -f docker-compose.yaml build
-docker compose -f docker-compose.yaml up -d --force-recreate --wait
-```
-
-The previous container remains available during the build. Keep the rollback copy
-until live verification passes.
-
-## Reproducible hosting controls
-
-Production uses `deploy/Dockerfile` and `deploy/nginx.conf`. The nginx config
-contains extensionless static routing, explicit redirects, static-asset caching,
-and the following response controls:
-
-- Strict-Transport-Security;
-- Content-Security-Policy;
-- X-Frame-Options and `frame-ancestors`;
-- X-Content-Type-Options;
-- Referrer-Policy and Permissions-Policy;
-- Cross-Origin-Opener-Policy and Cross-Origin-Resource-Policy;
-- X-Permitted-Cross-Domain-Policies.
-
-The CSP permits first-party scripts and styles plus the small inline JSON-LD
-used by the static portfolio. HTML and other non-asset routes revalidate on
-each request, while stylesheet, script, and resume URLs carry content-version
-query strings so a release cannot reuse a stale browser asset. It blocks third-party
-scripts and styles, plugins, frames, and network connections. `netlify.toml`
-mirrors these headers only for the dormant fallback host.
+The [nginx deployment](deploy/README.md) and the historical Netlify configuration are fallback references. Their settings do not configure the Worker.
 
 ## Live checks
 
@@ -87,9 +56,8 @@ Verify status and content for:
 - `/robots.txt` and `/sitemap.xml`
 
 Confirm `/security-policy` redirects to `/security` and `/evidence-health`
-redirects to `/evidence`. Inspect headers on the canonical custom domain, not only
-the private origin. Record the deployed source commit, container health, and
-timestamp after verification.
+redirects to `/evidence`. Inspect response headers and compare downloaded files with the release hashes.
+Record the source commit, release version and verification time in the private runbook.
 
 ## GitHub Actions
 

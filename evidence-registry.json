@@ -1,6 +1,6 @@
 {
   "schemaVersion": "meidie-security-portfolio.evidence-registry.v1",
-  "lastReviewedAt": "2026-12-04T13:05:00Z",
+  "lastReviewedAt": "2026-12-30T03:57:17Z",
   "reviewMaxAgeDays": 45,
   "portfolio": "https://meidie.mdpstudio.com.au",
   "methodology": "https://meidie.mdpstudio.com.au/evidence",
@@ -12,8 +12,10 @@
       "defaultBranch": "main",
       "evidenceCommit": "be18a255d55b9ab10a78627d092872f6d8707b34",
       "surfaces": [
-        { "kind": "product", "label": "PhishAnalyze", "url": "https://phishanalyze.mdpstudio.com.au/" },
-        { "kind": "product", "label": "PayShield", "url": "https://payshield.mdpstudio.com.au/" }
+        { "kind": "artifact", "label": "PhishAnalyze screenshot", "url": "https://meidie.mdpstudio.com.au/assets/screenshot-phishanalyze.png" },
+        { "kind": "artifact", "label": "Verdict trend chart", "url": "https://meidie.mdpstudio.com.au/assets/screenshot-payshield.png" },
+        { "kind": "tests", "label": "Pipeline tests", "url": "https://github.com/MDP-Studio/Automated-Phishing-Detection/blob/main/tests/integration/test_full_pipeline.py" },
+        { "kind": "tests", "label": "Payment relevance tests", "url": "https://github.com/MDP-Studio/Automated-Phishing-Detection/blob/be18a255d55b9ab10a78627d092872f6d8707b34/tests/unit/test_payment_relevance.py#L82-L138" }
       ],
       "securityPolicy": {
         "expectation": "required",
@@ -21,7 +23,7 @@
       },
       "artifactTrust": {
         "status": "not-applicable",
-        "reason": "The portfolio links to hosted products and source evidence, not downloadable end-user binaries."
+        "reason": "The published evidence consists of screenshots, source code and tests."
       }
     },
     {
@@ -31,7 +33,8 @@
       "defaultBranch": "main",
       "evidenceCommit": "91e85a1a75cb5e9651faa62054405496bfffc0d8",
       "surfaces": [
-        { "kind": "product", "label": "RMM Hunter website", "url": "https://rmmhunter.mdpstudio.com.au/" },
+        { "kind": "artifact", "label": "RMM Hunter screenshot", "url": "https://meidie.mdpstudio.com.au/assets/screenshot-rmm-hunter.png" },
+        { "kind": "tests", "label": "Windows rule tests", "url": "https://github.com/MDP-Studio/rmm-hunter/blob/91e85a1a75cb5e9651faa62054405496bfffc0d8/tests/test_rules.py#L18-L58" },
         { "kind": "release", "label": "RMM Hunter releases", "url": "https://github.com/MDP-Studio/rmm-hunter/releases" }
       ],
       "securityPolicy": {
@@ -51,7 +54,8 @@
       "defaultBranch": "main",
       "evidenceCommit": "646512f311c38429baff53c82520946b0578562b",
       "surfaces": [
-        { "kind": "repository", "label": "SecureVote source and verification evidence", "url": "https://github.com/MDP-Studio/secure-voting-platform" }
+        { "kind": "repository", "label": "SecureVote source and verification evidence", "url": "https://github.com/MDP-Studio/secure-voting-platform" },
+        { "kind": "tests", "label": "Session security tests", "url": "https://github.com/MDP-Studio/secure-voting-platform/blob/646512f311c38429baff53c82520946b0578562b/tests/test_auth_session_security.py#L133-L184" }
       ],
       "securityPolicy": {
         "expectation": "required",
@@ -69,7 +73,7 @@
       "defaultBranch": "master",
       "evidenceCommit": "d04c71dc174f42e1ec8f08116c7403d91fc4f6d7",
       "surfaces": [
-        { "kind": "product", "label": "CryptoToolkit live lab", "url": "https://ctool.mdpstudio.com.au/" },
+        { "kind": "artifact", "label": "CryptoToolkit screenshot", "url": "https://meidie.mdpstudio.com.au/assets/screenshot-cryptotoolkit.png" },
         { "kind": "artifact", "label": "CryptoToolkit provenance guide", "url": "https://github.com/MDP-Studio/crypto-toolkit/blob/master/docs/release-provenance.md" }
       ],
       "securityPolicy": {
@@ -78,7 +82,7 @@
       },
       "artifactTrust": {
         "status": "not-applicable",
-        "reason": "The portfolio links to a hosted educational lab and source provenance rather than a production cryptography binary."
+        "reason": "The portfolio links to an educational screenshot and source provenance."
       }
     },
     {
@@ -109,7 +113,8 @@
       "defaultBranch": "main",
       "evidenceCommit": "b5a4dded5aa0fe085ca7bb10c2818858b89dd751",
       "surfaces": [
-        { "kind": "repository", "label": "Cloudflare DNS Action source", "url": "https://github.com/MDP-Studio/cf-dns-action" }
+        { "kind": "repository", "label": "Cloudflare DNS Action source", "url": "https://github.com/MDP-Studio/cf-dns-action" },
+        { "kind": "tests", "label": "Record conflict tests", "url": "https://github.com/MDP-Studio/cf-dns-action/blob/b5a4dded5aa0fe085ca7bb10c2818858b89dd751/src/__tests__/cloudflare.test.ts#L63-L175" }
       ],
       "securityPolicy": {
         "expectation": "required",
@@ -127,7 +132,7 @@
       "defaultBranch": "main",
       "evidenceCommit": "ecc4a95bfac86ce4b0e17727570965ec7fa261a4",
       "surfaces": [
-        { "kind": "product", "label": "Cyber Command Center live site", "url": "https://c3.mdpstudio.com.au/" }
+        { "kind": "repository", "label": "Cyber Command Center source", "url": "https://github.com/MDP-Studio/cyber-command-center" }
       ],
       "securityPolicy": {
         "expectation": "required",
@@ -135,7 +140,7 @@
       },
       "artifactTrust": {
         "status": "not-applicable",
-        "reason": "The portfolio links to a hosted training application and source repository, not a downloadable binary."
+        "reason": "Source repository for a training project."
       }
     },
     {
@@ -151,7 +156,9 @@
         { "kind": "registry", "label": "Portfolio evidence registry", "url": "https://meidie.mdpstudio.com.au/evidence-registry.json", "expectedContent": "meidie-security-portfolio.evidence-registry.v1" },
         { "kind": "report", "label": "Evidence report JSON", "url": "https://meidie.mdpstudio.com.au/reports/evidence-freshness.json", "expectedContent": "meidie-security-portfolio.evidence-report.v1" },
         { "kind": "report", "label": "Evidence report Markdown", "url": "https://meidie.mdpstudio.com.au/reports/evidence-freshness.md", "expectedContent": "# Portfolio Evidence Freshness Report" },
-        { "kind": "security-contact", "label": "RFC 9116 security contact", "url": "https://meidie.mdpstudio.com.au/.well-known/security.txt", "expectedContent": "Contact: mailto:meidie@mdpstudio.com.au" }
+        { "kind": "security-contact", "label": "RFC 9116 security contact", "url": "https://meidie.mdpstudio.com.au/.well-known/security.txt", "expectedContent": "Contact: mailto:meidie@mdpstudio.com.au" },
+        { "kind": "product", "label": "MDP Studio enquiry form", "url": "https://mdpstudio.com.au/en#contact" },
+        { "kind": "policy", "label": "MDP Studio enquiry data handling", "url": "https://mdpstudio.com.au/trust/" }
       ],
       "securityPolicy": {
         "expectation": "required",

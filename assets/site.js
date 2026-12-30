@@ -1,45 +1,41 @@
 (() => {
-  const progress = document.querySelector("[data-reading-progress]");
-  const yearTargets = document.querySelectorAll("[data-current-year]");
+  const year = String(new Date().getFullYear());
+  document.querySelectorAll("[data-current-year]").forEach(node => { node.textContent = year; });
 
-  yearTargets.forEach((target) => {
-    target.textContent = String(new Date().getFullYear());
-  });
+  const machine = document.querySelector(".machine");
+  if (machine && "IntersectionObserver" in window &&
+      window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+    // Run the email check once, when the CRT screen has come into view.
+    machine.dataset.waiting = "";
+    const monitor = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio < .45) return;
+      delete machine.dataset.waiting;
+      machine.classList.add("is-ready");
+      monitor.disconnect();
+    }, { threshold: .45 });
+    monitor.observe(machine);
+  }
 
-  const updateProgress = () => {
-    if (!progress) return;
-    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-    const ratio = scrollable > 0 ? Math.min(Math.max(window.scrollY / scrollable, 0), 1) : 0;
-    progress.style.transform = `scaleX(${ratio})`;
-  };
+  const viewer = document.querySelector("[data-case-viewer]");
+  if (!viewer) return;
+  const controls = viewer.querySelector(".case-controls");
+  const buttons = [...controls.querySelectorAll("button")];
+  const figures = buttons.map(button => document.getElementById(button.getAttribute("aria-controls")));
+  if (figures.some(figure => !figure || !viewer.contains(figure))) return;
 
-  updateProgress();
-  window.addEventListener("scroll", updateProgress, { passive: true });
-  window.addEventListener("resize", updateProgress);
-
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const reveals = document.querySelectorAll(".reveal");
-
-  if (!reduceMotion && "IntersectionObserver" in window && reveals.length > 0) {
-    document.documentElement.classList.add("motion-ready");
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        });
-      },
-      { rootMargin: "120px 0px 120px 0px", threshold: 0.01 },
-    );
-
-    reveals.forEach((item) => {
-      const rect = item.getBoundingClientRect();
-      if (rect.top < window.innerHeight + 120) {
-        item.classList.add("is-visible");
-      } else {
-        observer.observe(item);
-      }
+  function select(index) {
+    buttons.forEach((button, i) => {
+      button.setAttribute("aria-pressed", String(i === index));
+      figures[i].hidden = i !== index;
     });
   }
+  buttons.forEach((button, i) => {
+    button.addEventListener("click", () => {
+      if (!figures[i].hidden) return;
+      viewer.dataset.changed = "";
+      select(i);
+    });
+  });
+  select(0);
+  controls.hidden = false;
 })();

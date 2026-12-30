@@ -20,14 +20,10 @@ const UNSIGNED_TRUST_STATES = new Set([
 const VERIFICATION_REQUIRED_STATES = new Set(["signed", "attested-not-code-signed"]);
 const APPROVED_LIVE_HOSTNAMES = new Set([
   "api.github.com",
-  "c3.mdpstudio.com.au",
-  "ctool.mdpstudio.com.au",
   "github.com",
+  "mdpstudio.com.au",
   "meidie.mdpstudio.com.au",
-  "payshield.mdpstudio.com.au",
-  "phishanalyze.mdpstudio.com.au",
   "pypi.org",
-  "rmmhunter.mdpstudio.com.au",
 ]);
 const NON_PUBLIC_NETWORKS = new net.BlockList();
 for (const [address, prefix, family] of [

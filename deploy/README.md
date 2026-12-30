@@ -1,11 +1,8 @@
-# Coolify Static Deployment
+# Optional Coolify fallback
 
-The production portfolio is served by a static nginx container on the existing
-Coolify host. The custom domain is routed through the existing Cloudflare Tunnel.
-The previous Netlify site remains a fallback only and must not reclaim the custom
-domain.
+[Production runs on Cloudflare Workers Static Assets](../DEPLOYMENT.md). The nginx files here support the previous deployment for recovery. Keep the current public routing intact.
 
-- Production URL: <https://meidie.mdpstudio.com.au>
+- Public URL: <https://meidie.mdpstudio.com.au>
 - Base image: `nginx:1.30.3-alpine` pinned to manifest digest
   `sha256:0d3b80406a13a767339fbe2f41406d6c7da727ab89cf8fae399e81f780f814d1`.
   It was the current stable Alpine tag documented by the
@@ -15,14 +12,14 @@ domain.
 The exact overlay host, compose directory, static bundle path, and container name
 are intentionally kept in the private MDP deployment runbook.
 
-`nginx.conf` is the production security-header and routing source. Keep it aligned
+`nginx.conf` defines the fallback headers and routes. Keep it aligned
 with the fallback `netlify.toml`, but verify the live nginx response because
 Netlify settings are not interpreted by Coolify.
 
 ## Local gate
 
 ```bash
-node --test tests/evidence_freshness.test.js
+node --test tests/evidence_freshness.test.js tests/portfolio_content.test.js
 node tools/check_evidence_freshness.js
 bash tools/sync_public.sh
 node tools/check_page.js
