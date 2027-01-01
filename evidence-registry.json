@@ -130,7 +130,7 @@
       "name": "Cyber Command Center",
       "repository": "https://github.com/MDP-Studio/cyber-command-center",
       "defaultBranch": "main",
-      "evidenceCommit": "3f0a67816932cabd1d7c14273ae59dc320f31534",
+      "evidenceCommit": "7d7ee5f9258fb1c18367a2acac32ce30aa481430",
       "surfaces": [
         { "kind": "repository", "label": "Cyber Command Center source", "url": "https://github.com/MDP-Studio/cyber-command-center" }
       ],

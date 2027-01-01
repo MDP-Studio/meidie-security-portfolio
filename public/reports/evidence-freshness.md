@@ -1,6 +1,6 @@
 # Portfolio Evidence Freshness Report
 
-- Checked at: 2027-01-01T09:46:06.597Z
+- Checked at: 2027-01-01T10:31:48.972Z
 - Mode: live
 - Projects and artifact groups: 9
 - Findings: 0 errors, 0 warnings (0 accepted risk, 0 actionable)
@@ -17,8 +17,8 @@ Reports include only public URLs, HTTP status classes, and commit prefixes. Resp
 | CryptoToolkit | 4/4 | current (dd74bd543d50) | present | not-applicable |
 | AES Secure Vault | 6/6 | current (fe8e37363b4e) | present | attested-not-code-signed |
 | Cloudflare DNS Action | 3/3 | current (b5a4dded5aa0) | present | not-applicable |
-| Cyber Command Center | 2/2 | current (3f0a67816932) | present | not-applicable |
-| Meidie Fei Portfolio | 12/12 | observed 6570e6eaa7a4 | present | checksum-only-unsigned |
+| Cyber Command Center | 2/2 | current (7d7ee5f9258f) | present | not-applicable |
+| Meidie Fei Portfolio | 12/12 | observed 78a698d44889 | present | checksum-only-unsigned |
 | Portfolio artifacts | 6/6 | not tracked | not-applicable | manifest |
 
 ## Findings

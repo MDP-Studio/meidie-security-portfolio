@@ -1,6 +1,6 @@
 {
   "schemaVersion": "meidie-security-portfolio.evidence-report.v1",
-  "checkedAt": "2027-01-01T09:46:06.597Z",
+  "checkedAt": "2027-01-01T10:31:48.972Z",
   "mode": "live",
   "summary": {
     "error": 0,
@@ -75,8 +75,8 @@
       "name": "Cyber Command Center",
       "linksChecked": 2,
       "linksPassed": 2,
-      "evidenceCommit": "3f0a67816932cabd1d7c14273ae59dc320f31534",
-      "currentCommit": "3f0a67816932cabd1d7c14273ae59dc320f31534",
+      "evidenceCommit": "7d7ee5f9258fb1c18367a2acac32ce30aa481430",
+      "currentCommit": "7d7ee5f9258fb1c18367a2acac32ce30aa481430",
       "policyState": "present",
       "artifactTrust": "not-applicable"
     },
@@ -86,7 +86,7 @@
       "linksChecked": 12,
       "linksPassed": 12,
       "evidenceCommit": null,
-      "currentCommit": "6570e6eaa7a40b8832a88b4ef43469ce9a1968da",
+      "currentCommit": "78a698d44889776bbafd3974027415a13ebd233d",
       "policyState": "present",
       "artifactTrust": "checksum-only-unsigned"
     },
