@@ -60,7 +60,7 @@ const requiredFiles = [
 const missingRequired = requiredFiles.filter((ref) => !fs.existsSync(ref));
 const requiredSnippets = [
   [html, 'href="security.html">Report a security issue', "index security reporting link"],
-  [html, "Junior security engineering roles in Melbourne", "index current target role"],
+  [html, "junior security engineering role in Melbourne or remotely within Australia", "index current target role"],
   [html, "Program completed 30 November 2026", "index RMIT formal program completion date"],
   [html, "GPA 3.3/4.0", "index RMIT GPA scale"],
   [html, "GPA 3.20/4.0", "index BINUS GPA scale"],

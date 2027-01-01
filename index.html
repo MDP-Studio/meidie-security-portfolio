@@ -5,26 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#faf8f2">
-  <meta name="description" content="Security engineering portfolio for Meidie Fei in Melbourne. Explore PhishAnalyze, a Python phishing detection pipeline, and download the resume.">
+  <meta name="description" content="Security engineering portfolio for Meidie Fei in Melbourne. Review PayShield invoice decisions, Python phishing detection and Windows triage projects.">
   <meta name="author" content="Meidie Fei">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://meidie.mdpstudio.com.au/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Meidie Fei Security Engineering Portfolio">
   <meta property="og:title" content="Meidie Fei | Security Engineering Portfolio">
-  <meta property="og:description" content="Explore PhishAnalyze, a Python phishing detection pipeline, and download my resume.">
+  <meta property="og:description" content="See how I tested PayShield and PhishAnalyze, explore my Python security tools and download my resume.">
   <meta property="og:url" content="https://meidie.mdpstudio.com.au/">
-  <meta property="og:image" content="https://meidie.mdpstudio.com.au/assets/linkedin-featured-portfolio.png?v=d9b1c24aa99f">
+  <meta property="og:image" content="https://meidie.mdpstudio.com.au/assets/linkedin-featured-portfolio.png?v=4ba960685f63">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="627">
   <meta property="og:image:alt" content="Meidie Fei, security engineering in Melbourne. An illustrated computer flags a suspicious email.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Meidie Fei | Security Engineering Portfolio">
-  <meta name="twitter:description" content="Explore PhishAnalyze, a Python phishing detection pipeline, and download my resume.">
-  <meta name="twitter:image" content="https://meidie.mdpstudio.com.au/assets/linkedin-featured-portfolio.png?v=d9b1c24aa99f">
+  <meta name="twitter:description" content="See how I tested PayShield and PhishAnalyze, explore my Python security tools and download my resume.">
+  <meta name="twitter:image" content="https://meidie.mdpstudio.com.au/assets/linkedin-featured-portfolio.png?v=4ba960685f63">
   <title>Meidie Fei | Security Engineering Portfolio</title>
   <link rel="icon" href="assets/favicon.jpg" type="image/jpeg">
-  <link rel="stylesheet" href="assets/casebook.css?v=43c110007dfd">
+  <link rel="stylesheet" href="assets/casebook.css?v=73eeefaa860c">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -32,8 +32,8 @@
     "name": "Meidie Fei",
     "url": "https://meidie.mdpstudio.com.au/",
     "email": "mailto:meidie@mdpstudio.com.au",
-    "image": "https://meidie.mdpstudio.com.au/assets/linkedin-featured-portfolio.png?v=d9b1c24aa99f",
-    "description": "Melbourne-based developer focused on security engineering, phishing detection and security automation with Python.",
+    "image": "https://meidie.mdpstudio.com.au/assets/linkedin-featured-portfolio.png?v=4ba960685f63",
+    "description": "Melbourne developer seeking a junior security engineering role, building phishing detection and Windows triage tools in Python.",
     "homeLocation": {
       "@type": "Place",
       "name": "Melbourne, Australia"
@@ -61,12 +61,13 @@
     ]
   }
   </script>
-  <script src="assets/site.js?v=8d90147d7b1d" defer></script>
+  <script src="assets/site.js?v=3a0d21df8c98" defer></script>
 </head>
 <body id="top" class="casebook-page">
   <a class="skip-link" href="#main">Skip to main content</a>
   <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="icon-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07L11.75 5.2M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.72-1.72"/></symbol>
     <symbol id="icon-out" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol>
   </svg>
 
@@ -89,7 +90,7 @@
         <div class="bio">
           <p class="kicker"><span class="indicator"></span>Security engineering</p>
           <h1 id="hero-title">Meidie Fei<span class="period" aria-hidden="true"></span></h1>
-          <p class="candidate-summary">I’m a Melbourne-based developer working on phishing detection, Windows triage and security automation in Python.</p>
+          <p class="candidate-summary">I build Python tools for phishing detection and Windows triage. I’m looking for a junior security engineering role in Melbourne or remotely within Australia.</p>
           <div class="candidate-actions">
             <a class="button primary" href="#projects">View projects <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
             <a class="button" href="assets/Meidie_Fei_Cyber_Security_Resume-164d43c0c186.pdf" download="Meidie_Fei_Cyber_Security_Resume.pdf">Download résumé <svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg></a>
@@ -200,72 +201,108 @@
           <h2 id="projects-title">Selected work</h2>
           <a class="inline-link" href="https://github.com/meidielo" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" aria-hidden="true"><use href="#icon-out"/></svg></a>
         </div>
-        <article class="project-brief project-brief--featured" id="phishanalyze" tabindex="-1">
-          <div class="project-brief__main">
-            <p class="kicker">Email security <span>/</span> Python</p>
-            <h3>PhishAnalyze</h3>
-            <p>I built a pipeline that checks suspicious emails and explains which signals triggered a warning. PayShield applies the same checks to payment requests.</p>
-            <p class="project-insight">Detection rules set the verdict. AI explains the evidence.</p>
-            <div class="project-links">
-              <a href="https://github.com/MDP-Studio/Automated-Phishing-Detection" target="_blank" rel="noopener noreferrer">View source <svg class="icon" aria-hidden="true"><use href="#icon-out"/></svg></a>
-              <a href="https://github.com/MDP-Studio/Automated-Phishing-Detection/blob/main/tests/integration/test_full_pipeline.py" target="_blank" rel="noopener noreferrer">Pipeline tests <svg class="icon" aria-hidden="true"><use href="#icon-out"/></svg></a>
-            </div>
-            <details class="project-evidence">
-              <summary>Contribution, tests &amp; limits</summary>
-              <dl class="project-fields">
-                <div><dt>My contribution</dt><dd>I connected the analysers, standardised their results and mapped those results to a verdict in both interfaces.</dd></div>
-                <div><dt>Validation</dt><dd>I tested async analyser orchestration, timeouts and signed STIX/Sigma export integrity. The payment tests distinguish a bank detail change from an unrelated message.</dd></div>
-                <div><dt>Boundary</dt><dd>A portfolio prototype for reviewing suspicious messages. It cannot authorise payments and offers no production detection guarantee.</dd></div>
-              </dl>
-            </details>
+        <div class="case-viewer" data-case-viewer>
+          <div class="case-controls" role="group" aria-label="Choose a project" hidden>
+            <button type="button" aria-pressed="true" aria-controls="payshield">PayShield</button>
+            <button type="button" aria-pressed="false" aria-controls="phishanalyze">PhishAnalyze</button>
           </div>
-          <div class="case-viewer" data-case-viewer>
-            <div class="case-controls" role="group" aria-label="Choose a project example" hidden>
-              <button type="button" aria-pressed="true" aria-controls="phish-view">PhishAnalyze</button>
-              <button type="button" aria-pressed="false" aria-controls="pay-view">PayShield</button>
+          <article class="project-brief project-brief--featured" id="payshield" tabindex="-1" aria-label="PayShield">
+            <div class="project-brief__main">
+              <p class="kicker">Invoice fraud <span>/</span> Python</p>
+              <h3>PayShield</h3>
+              <p>I built PayShield to flag suspicious changes to supplier bank details before an invoice gets paid.</p>
+              <p class="project-insight">Detection rules set the verdict. AI explains the evidence.</p>
             </div>
-            <div class="case-views" aria-live="polite">
-              <figure class="project-brief__visual" id="phish-view">
-                <a class="image-frame" href="assets/screenshot-phishanalyze.png" aria-label="Open full PhishAnalyze screenshot" target="_blank" rel="noopener noreferrer">
-                  <img src="assets/screenshot-phishanalyze.png" alt="PhishAnalyze dashboard grouping sample emails by verdict" width="1471" height="857">
-                  <svg class="expand icon" aria-hidden="true"><use href="#icon-out"/></svg>
-                </a>
-                <figcaption>Sample emails grouped by risk. <a href="assets/screenshot-payshield.png" target="_blank" rel="noopener noreferrer">Trend chart <svg class="icon" aria-hidden="true"><use href="#icon-out"/></svg></a></figcaption>
-              </figure>
-              <figure class="project-brief__visual" id="pay-view">
-                <div class="sample-output">
-                  <h4>PayShield · Sample results</h4>
-                  <p>Routine invoice <code>SAFE</code></p>
-                  <p>Bank details changed <code>VERIFY</code></p>
-                  <p>Urgent change, skip approval <code>DO_NOT_PAY</code></p>
-                </div>
-                <figcaption>Three synthetic emails. <a href="https://github.com/MDP-Studio/Automated-Phishing-Detection/blob/be18a255d55b9ab10a78627d092872f6d8707b34/tests/unit/test_payment_relevance.py#L82-L138" target="_blank" rel="noopener noreferrer">Payment tests <svg class="icon" aria-hidden="true"><use href="#icon-out"/></svg></a></figcaption>
-              </figure>
+            <figure class="project-brief__visual" id="pay-view">
+              <div class="sample-output">
+                <h4>Three synthetic emails</h4>
+                <details name="invoice">
+                  <summary>Routine invoice <code>SAFE</code></summary>
+                  <p>The invoice is in the supplier’s portal. The sender asks to use the saved record and keep the usual approval process.</p>
+                </details>
+                <details name="invoice">
+                  <summary>Supplier portal update <code>VERIFY</code></summary>
+                  <p>The portal lists new bank details. The email asks for a second approval and a check with the supplier’s existing contact.</p>
+                </details>
+                <details name="invoice">
+                  <summary>Urgent bank change <code>DO_NOT_PAY</code></summary>
+                  <p>The sender wants payment to a new account today and insists on an email reply. They discourage a phone call to confirm the change.</p>
+                </details>
+              </div>
+              <figcaption><a href="https://github.com/MDP-Studio/Automated-Phishing-Detection/blob/be18a255d55b9ab10a78627d092872f6d8707b34/tests/unit/test_agent_payment_tool.py#L448-L458" target="_blank" rel="noopener noreferrer">Check all three verdicts <svg class="icon" aria-hidden="true"><use href="#icon-out"/></svg></a></figcaption>
+            </figure>
+            <div class="project-support">
+              <div class="project-links">
+                <a href="https://github.com/MDP-Studio/Automated-Phishing-Detection" target="_blank" rel="noopener noreferrer">View source <svg class="icon" aria-hidden="true"><use href="#icon-out"/></svg></a>
+                <a class="project-share" href="#payshield" aria-label="Link to PayShield"><svg class="icon" aria-hidden="true"><use href="#icon-link"/></svg><span>Link</span></a>
+              </div>
+              <details class="project-evidence">
+                <summary>Contribution, tests &amp; limits</summary>
+                <dl class="project-fields">
+                  <div><dt>My contribution</dt><dd>I connected the email checks to a payment review tool that returns a decision and the signals behind it.</dd></div>
+                  <div><dt>Validation</dt><dd>I ran the three synthetic invoices through the tool. The linked test checks each decision against its expected result.</dd></div>
+                  <div><dt>Boundary</dt><dd>This portfolio prototype cannot authorise payments and offers no production detection guarantee. A SAFE result still requires normal approval.</dd></div>
+                </dl>
+              </details>
             </div>
-          </div>
-        </article>
+          </article>
+          <article class="project-brief project-brief--featured" id="phishanalyze" tabindex="-1" aria-label="PhishAnalyze">
+            <div class="project-brief__main">
+              <p class="kicker">Email security <span>/</span> Python</p>
+              <h3>PhishAnalyze</h3>
+              <p>I built a pipeline that checks suspicious emails and explains which signals triggered each warning.</p>
+              <p class="project-insight">Analysts can start with the highest-risk emails in the queue.</p>
+            </div>
+            <figure class="project-brief__visual" id="phish-view">
+              <a class="image-frame" href="assets/screenshot-phishanalyze.png" aria-label="Open full PhishAnalyze screenshot" target="_blank" rel="noopener noreferrer">
+                <img src="assets/screenshot-phishanalyze.png" alt="PhishAnalyze dashboard grouping sample emails by verdict" width="1471" height="857">
+                <svg class="expand icon" aria-hidden="true"><use href="#icon-out"/></svg>
+              </a>
+              <figcaption>
+                <a href="https://github.com/MDP-Studio/Automated-Phishing-Detection/blob/main/tests/integration/test_full_pipeline.py" target="_blank" rel="noopener noreferrer">Pipeline tests <svg class="icon" aria-hidden="true"><use href="#icon-out"/></svg></a>
+                <a href="assets/screenshot-payshield.png" target="_blank" rel="noopener noreferrer">Trend chart <svg class="icon" aria-hidden="true"><use href="#icon-out"/></svg></a>
+              </figcaption>
+            </figure>
+            <div class="project-support">
+              <div class="project-links">
+                <a href="https://github.com/MDP-Studio/Automated-Phishing-Detection" target="_blank" rel="noopener noreferrer">View source <svg class="icon" aria-hidden="true"><use href="#icon-out"/></svg></a>
+                <a class="project-share" href="#phishanalyze" aria-label="Link to PhishAnalyze"><svg class="icon" aria-hidden="true"><use href="#icon-link"/></svg><span>Link</span></a>
+              </div>
+              <details class="project-evidence">
+                <summary>Contribution, tests &amp; limits</summary>
+                <dl class="project-fields">
+                  <div><dt>My contribution</dt><dd>I connected the analysers, standardised their results and mapped those results to a verdict.</dd></div>
+                  <div><dt>Validation</dt><dd>I tested async analyser orchestration, timeouts and signed STIX/Sigma export integrity.</dd></div>
+                  <div><dt>Boundary</dt><dd>The dashboard shows sample emails. The tests cover pipeline behaviour. Live detection rates are unmeasured.</dd></div>
+                </dl>
+              </details>
+            </div>
+          </article>
+        </div>
 
         <section class="delivery" aria-labelledby="infrastructure-title">
           <div class="delivery-heading">
             <p class="kicker">Infrastructure</p>
             <h3 id="infrastructure-title">Web operations</h3>
           </div>
-          <article>
+          <article id="mdp-enquiries" tabindex="-1">
             <div class="work-meta"><svg viewBox="0 0 36 36" class="work-icon" aria-hidden="true"><path d="M2 7h31v22H2zM3 8l15 12L33 8M2 29l11-13m19 13L22 16"/><path d="M22 22h13v11H22z" fill="var(--orange)"/><path d="M25 22v-3a3.5 3.5 0 0 1 7 0v3m-3.5 4v3"/></svg><time datetime="2026-12">Dec 2026</time></div>
             <h4>MDP Studio enquiries</h4>
             <p>I moved both enquiry forms to Cloudflare so messages still reach the team when the private server is offline. An encrypted backup waits for the server to reconnect.</p>
             <div class="project-links">
               <a href="https://mdpstudio.com.au/en#contact" target="_blank" rel="noopener noreferrer">See the form <svg class="icon" aria-hidden="true"><use href="#icon-out"/></svg></a>
               <a href="https://mdpstudio.com.au/trust/" target="_blank" rel="noopener noreferrer">Data handling <svg class="icon" aria-hidden="true"><use href="#icon-out"/></svg></a>
+              <a class="project-share" href="#mdp-enquiries" aria-label="Link to MDP Studio enquiries"><svg class="icon" aria-hidden="true"><use href="#icon-link"/></svg><span>Link</span></a>
             </div>
           </article>
-          <article>
+          <article id="dns-action" tabindex="-1">
             <div class="work-meta"><svg viewBox="0 0 36 36" class="work-icon" aria-hidden="true"><path d="M18 11v7m-12 6v-6h24v6"/><path fill="var(--orange)" d="M12 2h12v9H12z"/><path d="M1 24h11v9H1zM24 24h11v9H24z"/></svg><time datetime="2026-08">Aug 2026</time></div>
             <h4>Cloudflare DNS Action</h4>
             <p>What happens if a deployment runs twice? My TypeScript action leaves a matching record alone. In create-only mode it stops if a conflicting record already exists.</p>
             <div class="project-links">
               <a href="https://github.com/MDP-Studio/cf-dns-action" target="_blank" rel="noopener noreferrer">View source <svg class="icon" aria-hidden="true"><use href="#icon-out"/></svg></a>
               <a href="https://github.com/MDP-Studio/cf-dns-action/blob/b5a4dded5aa0fe085ca7bb10c2818858b89dd751/src/__tests__/cloudflare.test.ts#L63-L175" target="_blank" rel="noopener noreferrer">Conflict tests <svg class="icon" aria-hidden="true"><use href="#icon-out"/></svg></a>
+              <a class="project-share" href="#dns-action" aria-label="Link to Cloudflare DNS Action"><svg class="icon" aria-hidden="true"><use href="#icon-link"/></svg><span>Link</span></a>
             </div>
           </article>
         </section>
@@ -283,6 +320,7 @@
                 <div class="project-links">
                   <a href="https://github.com/MDP-Studio/rmm-hunter" target="_blank" rel="noopener noreferrer">Source <svg class="icon" aria-hidden="true"><use href="#icon-out"/></svg></a>
                   <a href="https://github.com/MDP-Studio/rmm-hunter/blob/91e85a1a75cb5e9651faa62054405496bfffc0d8/tests/test_rules.py#L18-L58" target="_blank" rel="noopener noreferrer">Triage tests <svg class="icon" aria-hidden="true"><use href="#icon-out"/></svg></a>
+                  <a class="project-share" href="#rmm-hunter" aria-label="Link to RMM Hunter"><svg class="icon" aria-hidden="true"><use href="#icon-link"/></svg><span>Link</span></a>
                 </div>
               </div>
               <details class="project-evidence">
@@ -313,6 +351,7 @@
                 <div class="project-links">
                   <a href="https://github.com/MDP-Studio/secure-voting-platform" target="_blank" rel="noopener noreferrer">Source <svg class="icon" aria-hidden="true"><use href="#icon-out"/></svg></a>
                   <a href="https://github.com/MDP-Studio/secure-voting-platform/blob/646512f311c38429baff53c82520946b0578562b/tests/test_auth_session_security.py#L133-L184" target="_blank" rel="noopener noreferrer">Session tests <svg class="icon" aria-hidden="true"><use href="#icon-out"/></svg></a>
+                  <a class="project-share" href="#securevote" aria-label="Link to SecureVote"><svg class="icon" aria-hidden="true"><use href="#icon-link"/></svg><span>Link</span></a>
                 </div>
               </div>
               <details class="project-evidence">
@@ -337,6 +376,7 @@
                 <div class="project-links">
                   <a href="https://github.com/MDP-Studio/crypto-toolkit" target="_blank" rel="noopener noreferrer">Source &amp; tests <svg class="icon" aria-hidden="true"><use href="#icon-out"/></svg></a>
                   <a href="assets/screenshot-cryptotoolkit.png" target="_blank" rel="noopener noreferrer">Screenshot <svg class="icon" aria-hidden="true"><use href="#icon-out"/></svg></a>
+                  <a class="project-share" href="#cryptotoolkit" aria-label="Link to CryptoToolkit"><svg class="icon" aria-hidden="true"><use href="#icon-link"/></svg><span>Link</span></a>
                 </div>
               </div>
               <details class="project-evidence">
@@ -359,7 +399,7 @@
         <details class="secondary-work">
           <summary>More projects</summary>
           <div class="secondary-grid">
-            <article class="secondary-card">
+            <article class="secondary-card" id="aes-secure-vault" tabindex="-1">
               <p class="secondary-card__tag">PyPI package / Educational</p>
               <h4>AES Secure Vault</h4>
               <p>A Python package for authenticated encryption with a command line tool that processes large files in chunks.</p>
@@ -368,24 +408,27 @@
                 <a href="https://github.com/MDP-Studio/AES-256-GCM-Python-Tool" target="_blank" rel="noopener noreferrer">Source <svg class="icon" aria-hidden="true"><use href="#icon-out"/></svg></a>
                 <a href="https://pypi.org/project/aes-secure-vault/" target="_blank" rel="noopener noreferrer">PyPI <svg class="icon" aria-hidden="true"><use href="#icon-out"/></svg></a>
                 <a href="https://github.com/MDP-Studio/AES-256-GCM-Python-Tool/releases" target="_blank" rel="noopener noreferrer">Releases <svg class="icon" aria-hidden="true"><use href="#icon-out"/></svg></a>
+                <a class="project-share" href="#aes-secure-vault" aria-label="Link to AES Secure Vault"><svg class="icon" aria-hidden="true"><use href="#icon-link"/></svg><span>Link</span></a>
               </div>
             </article>
 
-            <article class="secondary-card">
+            <article class="secondary-card" id="cyber-command-center" tabindex="-1">
               <p class="secondary-card__tag">Training app</p>
               <h4>Cyber Command Center</h4>
               <p>A study tracker for recording security drills. It works in guest mode with optional self-hosted sync and two-factor authentication.</p>
               <p class="secondary-card__limit">Records practice sessions only. It does not award certifications.</p>
               <div class="secondary-card__links">
                 <a href="https://github.com/MDP-Studio/cyber-command-center" target="_blank" rel="noopener noreferrer">Source <svg class="icon" aria-hidden="true"><use href="#icon-out"/></svg></a>
+                <a class="project-share" href="#cyber-command-center" aria-label="Link to Cyber Command Center"><svg class="icon" aria-hidden="true"><use href="#icon-link"/></svg><span>Link</span></a>
               </div>
             </article>
 
-            <article class="secondary-card">
+            <article class="secondary-card" id="cavi" tabindex="-1">
               <p class="secondary-card__tag">RMIT team project / Simulated demo</p>
               <h4>CAVI In-Cabin AI Demo</h4>
               <p>I integrated simulated vehicle signals into an in-cabin AI team prototype with RMIT Computing and Design students.</p>
               <p class="secondary-card__limit">Simulated signals only. No real vehicle control or production integration.</p>
+              <div class="secondary-card__links"><a class="project-share" href="#cavi" aria-label="Link to CAVI In-Cabin AI Demo"><svg class="icon" aria-hidden="true"><use href="#icon-link"/></svg><span>Link</span></a></div>
             </article>
           </div>
         </details>
@@ -454,7 +497,7 @@
           </div>
           <article class="fit-panel" aria-labelledby="role-fit-title">
             <h3 id="role-fit-title">What I’m looking for</h3>
-            <p>Junior security engineering roles in Melbourne or remote within Australia. I’m open to relocation after a signed offer.</p>
+            <p>I’m interested in detection engineering, security automation and application security. I’m open to relocation after a signed offer.</p>
             <p><strong>Tools I use</strong><br> Python, PowerShell, JavaScript, Windows, Linux, SQL, Docker, Git, pytest and Playwright.</p>
             <dl class="fit-facts">
               <div><dt>Availability</dt><dd>Open to full-time roles. Available to start two weeks after an offer.</dd></div>

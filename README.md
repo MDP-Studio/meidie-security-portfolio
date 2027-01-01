@@ -1,6 +1,6 @@
 # Meidie Fei Portfolio
 
-Meidie Fei’s security engineering portfolio covers phishing detection, Windows triage and web infrastructure. It pairs product screenshots and synthetic PayShield results with public source code and tests. The résumé is available from the header on every page.
+Meidie Fei’s security engineering portfolio covers phishing detection, Windows triage and web infrastructure. It opens with the junior role Meidie is seeking and pairs three expandable synthetic PayShield decisions with their [exact test](https://github.com/MDP-Studio/Automated-Phishing-Detection/blob/be18a255d55b9ab10a78627d092872f6d8707b34/tests/unit/test_agent_payment_tool.py#L448-L458). The résumé is available from the header on every page.
 
 Live URL: <https://meidie.mdpstudio.com.au>
 
@@ -10,7 +10,7 @@ Historical Netlify fallback: <https://meidie-security-portfolio.netlify.app>
 
 - `index.html` - recruiter-focused engineering portfolio homepage.
 - `assets/casebook.css` - responsive casebook theme for the homepage and supporting pages.
-- `assets/site.js` - one-time email scan, accessible project switching and current year. Both examples remain available without JavaScript.
+- `assets/site.js` - one-time email scan, project links and current year. [PayShield](https://meidie.mdpstudio.com.au/#payshield) opens first. [PhishAnalyze](https://meidie.mdpstudio.com.au/#phishanalyze) remains directly accessible. Both examples and the full evidence are available without JavaScript. Each of the ten projects has a stable address. A denied clipboard write offers a selectable link while the same project is active.
 - `SECURITY.md` - public vulnerability-reporting policy and artifact-integrity notes.
 - `security.html` - deployable web version of the security policy.
 - `artifact-manifest.json` - machine-readable artifact integrity and provenance surface.

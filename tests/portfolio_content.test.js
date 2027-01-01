@@ -28,9 +28,10 @@ test("the homepage and share preview focus on security engineering without narro
   assert.ok(home.includes(`<meta name="twitter:description" content="${shareDescription}">`));
   assert.equal(shareImage, `https://meidie.mdpstudio.com.au/${shareAsset}?v=${shareVersion}`);
   assert.ok(home.includes(`<meta name="twitter:image" content="${shareImage}">`));
-  assert.match(intro, /Melbourne.*phishing detection.*security automation.*Python/i);
-  assert.match(shareDescription, /PhishAnalyze.*Python phishing detection pipeline.*resume/i);
-  assert.match(home, /Junior security engineering roles in Melbourne/);
+  assert.match(intro, /Python.*phishing detection.*Windows triage/i);
+  assert.match(intro, /junior security engineering role.*Melbourne.*remote.*Australia/i);
+  assert.match(shareDescription, /PayShield.*PhishAnalyze.*Python.*resume/i);
+  assert.match(home, /security automation and application security/);
   assert.doesNotMatch(`${intro} ${shareTitle} ${shareDescription}`, /IT support|service desk|\bQA\b|technical internship|prototype/i);
   for (const target of [/IT support/i, /service desk/i, /junior cyber security/i, /QA/i, /technical internship/i]) {
     assert.match(resume, target);
@@ -83,9 +84,9 @@ test("experience uses confirmed paid duties and bounded supervised project claim
 
 test("each main project keeps public source links visible and its scope limits in the disclosure", () => {
   const projects = projectArticles.map((match) => match[2]);
-  assert.equal(projects.length, 4);
-  const expectedRepositories = ["Automated-Phishing-Detection", "rmm-hunter", "secure-voting-platform", "crypto-toolkit"];
-  const expectedScreenshots = ["assets/screenshot-phishanalyze.png", "assets/screenshot-rmm-hunter.png", null, "assets/screenshot-cryptotoolkit.png"];
+  assert.equal(projects.length, 5);
+  const expectedRepositories = ["Automated-Phishing-Detection", "Automated-Phishing-Detection", "rmm-hunter", "secure-voting-platform", "crypto-toolkit"];
+  const expectedScreenshots = [null, "assets/screenshot-phishanalyze.png", "assets/screenshot-rmm-hunter.png", null, "assets/screenshot-cryptotoolkit.png"];
   projects.forEach((project, idx) => {
     const disclosure = project.match(/<details class="project-evidence">([\s\S]*?)<\/details>/);
     assert.ok(disclosure);
@@ -101,33 +102,35 @@ test("each main project keeps public source links visible and its scope limits i
     }
   });
   assert.match(projects[0], /portfolio prototype[\s\S]*cannot authorise payments and offers no production detection guarantee/i);
-  assert.match(projects[1], /unsigned historical beta/);
-  assert.match(projects[2], /Started as an RMIT team project/);
-  assert.match(projects[2], /not a production election service/);
-  assert.match(projects[3], /not constant-time/);
+  assert.match(projects[2], /unsigned historical beta/);
+  assert.match(projects[3], /Started as an RMIT team project/);
+  assert.match(projects[3], /not a production election service/);
+  assert.match(projects[4], /not constant-time/);
 });
 
 test("the hero and product viewer show the actual work even without JavaScript", () => {
-  assert.deepEqual(projectArticles.map(([, id]) => id), ["phishanalyze", "rmm-hunter", "securevote", "cryptotoolkit"]);
+  assert.deepEqual(projectArticles.map(([, id]) => id), ["payshield", "phishanalyze", "rmm-hunter", "securevote", "cryptotoolkit"]);
   const intro = home.match(/<section class="candidate-hero"[^>]*>([\s\S]*?)<\/section>/)[1];
   assert.match(intro, /href="#projects">View projects/);
   assert.match(home, /id="projects"/);
   assert.match(intro, /<svg class="machine"/);
-  const feature = projectArticles[0][2].replace(/<details[\s\S]*?<\/details>/, "");
-  assert.match(feature, /<h3>PhishAnalyze<\/h3>/);
-  assert.match(feature, /class="case-controls"[^>]* hidden>/);
-  for (const [id, label] of [["phish-view", "PhishAnalyze"], ["pay-view", "PayShield"]]) {
-    const src = "assets/screenshot-phishanalyze.png";
-    assert.ok(feature.includes('aria-controls="' + id + '">' + label + '</button>'));
-    const figure = feature.split('id="' + id + '">')[1].split("</figure>")[0];
-    if (id === "pay-view") {
-      assert.match(figure, /synthetic emails/);
-      assert.match(figure, /Routine invoice <code>SAFE[\s\S]*Bank details changed <code>VERIFY[\s\S]*skip approval <code>DO_NOT_PAY/);
-      assert.doesNotMatch(figure, /<img/);
-      continue;
-    }
-    assert.ok(figure.includes('href="' + src + '"') && figure.includes('src="' + src + '"'));
-    assert.ok(fs.existsSync(path.join(root, src)));
+  const pay = projectArticles[0][2];
+  const scan = projectArticles[1][2];
+  assert.match(home, /class="case-controls"[^>]* hidden>/);
+  for (const [id, name, project] of [["payshield", "PayShield", pay], ["phishanalyze", "PhishAnalyze", scan]]) {
+    assert.ok(home.includes('aria-controls="' + id + '">' + name + '</button>'));
+    assert.ok(project.includes('<h3>' + name + '</h3>'));
+    assert.ok(project.includes('href="#' + id + '"'));
+  }
+  assert.match(pay, /synthetic emails/i);
+  assert.deepEqual([...pay.matchAll(/<code>([^<]+)<\/code>/g)].map(match => match[1]), ["SAFE", "VERIFY", "DO_NOT_PAY"]);
+  assert.match(pay, /Routine invoice[\s\S]*Supplier portal[\s\S]*Urgent bank change/);
+  assert.match(pay, /test_agent_payment_tool\.py#L448-L458"/);
+  assert.doesNotMatch(pay, /skip approval|test_payment_relevance|<img/i);
+  assert.ok(scan.includes('href="assets/screenshot-phishanalyze.png"'));
+  assert.match(scan, /test_full_pipeline\.py/);
+  for (const id of ["mdp-enquiries","dns-action","rmm-hunter","securevote","cryptotoolkit","aes-secure-vault","cyber-command-center","cavi"]) {
+    assert.ok(home.includes('id="' + id + '"') && home.includes('href="#' + id + '"'), id);
   }
 });
 
@@ -137,7 +140,7 @@ test("the public work and evidence monitor share working alternatives to disconn
   for (const page of [home, security, evidence, ...urls]) {
     assert.doesNotMatch(page, /https:\/\/(?:phishanalyze|payshield|rmmhunter|ctool|c3)\.mdpstudio\.com\.au/);
   }
-  for (const proof of ["test_full_pipeline.py", "test_payment_relevance.py", "test_rules.py",
+  for (const proof of ["test_full_pipeline.py", "test_agent_payment_tool.py#L448-L458", "test_rules.py",
     "test_auth_session_security.py", "cloudflare.test.ts", "https://mdpstudio.com.au/en#contact",
     "https://mdpstudio.com.au/trust/"]) {
     const url = urls.find(entry => entry.includes(proof));
@@ -149,7 +152,7 @@ test("the public work and evidence monitor share working alternatives to disconn
 });
 
 test("compact project links are visible while deeper evidence and optional screenshots stay collapsed", () => {
-  for (const [, id, project] of projectArticles.slice(1)) {
+  for (const [, id, project] of projectArticles.slice(2)) {
     const disclosure = project.match(/<details class="project-evidence">([\s\S]*?)<\/details>/);
     assert.ok(disclosure, `${id} needs a closed-by-default disclosure`);
     const visible = project.replace(disclosure[0], "");
@@ -264,7 +267,7 @@ test("fragment targets keep native focus and mark headings instead of outlining 
 
 test("each main project uses a native keyboard-operable evidence disclosure", () => {
   const disclosures = [...home.matchAll(/<details class="project-evidence">([\s\S]*?)<\/details>/g)];
-  assert.equal(disclosures.length, 4);
+  assert.equal(disclosures.length, 5);
   for (const [, content] of disclosures) {
     assert.match(content, /<summary>Contribution, tests &amp; limits/);
     for (const field of ["My contribution", "Validation", "Boundary"]) {

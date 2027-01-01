@@ -15,7 +15,7 @@
         { "kind": "artifact", "label": "PhishAnalyze screenshot", "url": "https://meidie.mdpstudio.com.au/assets/screenshot-phishanalyze.png" },
         { "kind": "artifact", "label": "Verdict trend chart", "url": "https://meidie.mdpstudio.com.au/assets/screenshot-payshield.png" },
         { "kind": "tests", "label": "Pipeline tests", "url": "https://github.com/MDP-Studio/Automated-Phishing-Detection/blob/main/tests/integration/test_full_pipeline.py" },
-        { "kind": "tests", "label": "Payment relevance tests", "url": "https://github.com/MDP-Studio/Automated-Phishing-Detection/blob/be18a255d55b9ab10a78627d092872f6d8707b34/tests/unit/test_payment_relevance.py#L82-L138" }
+        { "kind": "tests", "label": "PayShield sample verdicts", "url": "https://github.com/MDP-Studio/Automated-Phishing-Detection/blob/be18a255d55b9ab10a78627d092872f6d8707b34/tests/unit/test_agent_payment_tool.py#L448-L458" }
       ],
       "securityPolicy": {
         "expectation": "required",
@@ -31,7 +31,7 @@
       "name": "RMM Hunter",
       "repository": "https://github.com/MDP-Studio/rmm-hunter",
       "defaultBranch": "main",
-      "evidenceCommit": "91e85a1a75cb5e9651faa62054405496bfffc0d8",
+      "evidenceCommit": "d5c7f0a254c7dff7971c7ba62b5ae50dfda3dc7a",
       "surfaces": [
         { "kind": "artifact", "label": "RMM Hunter screenshot", "url": "https://meidie.mdpstudio.com.au/assets/screenshot-rmm-hunter.png" },
         { "kind": "tests", "label": "Windows rule tests", "url": "https://github.com/MDP-Studio/rmm-hunter/blob/91e85a1a75cb5e9651faa62054405496bfffc0d8/tests/test_rules.py#L18-L58" },
@@ -71,7 +71,7 @@
       "name": "CryptoToolkit",
       "repository": "https://github.com/MDP-Studio/crypto-toolkit",
       "defaultBranch": "master",
-      "evidenceCommit": "d04c71dc174f42e1ec8f08116c7403d91fc4f6d7",
+      "evidenceCommit": "dd74bd543d5087b903d1d647c4d048ac7444d8d7",
       "surfaces": [
         { "kind": "artifact", "label": "CryptoToolkit screenshot", "url": "https://meidie.mdpstudio.com.au/assets/screenshot-cryptotoolkit.png" },
         { "kind": "artifact", "label": "CryptoToolkit provenance guide", "url": "https://github.com/MDP-Studio/crypto-toolkit/blob/master/docs/release-provenance.md" }
@@ -130,7 +130,7 @@
       "name": "Cyber Command Center",
       "repository": "https://github.com/MDP-Studio/cyber-command-center",
       "defaultBranch": "main",
-      "evidenceCommit": "ecc4a95bfac86ce4b0e17727570965ec7fa261a4",
+      "evidenceCommit": "3f0a67816932cabd1d7c14273ae59dc320f31534",
       "surfaces": [
         { "kind": "repository", "label": "Cyber Command Center source", "url": "https://github.com/MDP-Studio/cyber-command-center" }
       ],

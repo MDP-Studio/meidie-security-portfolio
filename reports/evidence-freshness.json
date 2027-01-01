@@ -1,6 +1,6 @@
 {
   "schemaVersion": "meidie-security-portfolio.evidence-report.v1",
-  "checkedAt": "2026-12-30T04:00:51.634Z",
+  "checkedAt": "2027-01-01T09:46:06.597Z",
   "mode": "live",
   "summary": {
     "error": 0,
@@ -25,8 +25,8 @@
       "name": "RMM Hunter",
       "linksChecked": 6,
       "linksPassed": 6,
-      "evidenceCommit": "91e85a1a75cb5e9651faa62054405496bfffc0d8",
-      "currentCommit": "91e85a1a75cb5e9651faa62054405496bfffc0d8",
+      "evidenceCommit": "d5c7f0a254c7dff7971c7ba62b5ae50dfda3dc7a",
+      "currentCommit": "d5c7f0a254c7dff7971c7ba62b5ae50dfda3dc7a",
       "policyState": "present",
       "artifactTrust": "unsigned-disclosed"
     },
@@ -45,8 +45,8 @@
       "name": "CryptoToolkit",
       "linksChecked": 4,
       "linksPassed": 4,
-      "evidenceCommit": "d04c71dc174f42e1ec8f08116c7403d91fc4f6d7",
-      "currentCommit": "d04c71dc174f42e1ec8f08116c7403d91fc4f6d7",
+      "evidenceCommit": "dd74bd543d5087b903d1d647c4d048ac7444d8d7",
+      "currentCommit": "dd74bd543d5087b903d1d647c4d048ac7444d8d7",
       "policyState": "present",
       "artifactTrust": "not-applicable"
     },
@@ -75,8 +75,8 @@
       "name": "Cyber Command Center",
       "linksChecked": 2,
       "linksPassed": 2,
-      "evidenceCommit": "ecc4a95bfac86ce4b0e17727570965ec7fa261a4",
-      "currentCommit": "ecc4a95bfac86ce4b0e17727570965ec7fa261a4",
+      "evidenceCommit": "3f0a67816932cabd1d7c14273ae59dc320f31534",
+      "currentCommit": "3f0a67816932cabd1d7c14273ae59dc320f31534",
       "policyState": "present",
       "artifactTrust": "not-applicable"
     },
@@ -86,7 +86,7 @@
       "linksChecked": 12,
       "linksPassed": 12,
       "evidenceCommit": null,
-      "currentCommit": "4ce86495d993c86e83201db8a77c8df7547e458e",
+      "currentCommit": "6570e6eaa7a40b8832a88b4ef43469ce9a1968da",
       "policyState": "present",
       "artifactTrust": "checksum-only-unsigned"
     },

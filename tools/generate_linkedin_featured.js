@@ -28,7 +28,7 @@ async function main() {
       .bio::after {content:"Melbourne, Australia"; display:block; margin-top:42px; font:20px var(--mono);}
     ` });
     await page.locator(".candidate-summary").evaluate(node => {
-      node.textContent = "Phishing detection, Windows triage and security automation in Python.";
+      node.textContent = "Seeking a junior security engineering role. I build Python tools for phishing detection and Windows triage.";
     });
     const bytes = await page.locator(".candidate-hero").screenshot();
     const hash = createHash("sha256").update(bytes).digest("hex").slice(0, 12);

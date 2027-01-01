@@ -34,7 +34,7 @@ standard live checker against the public hostname without substitutions.
 
 ## Cloudflare release
 
-1. Run the checks above with Playwright and Chrome available. Verify the résumé hash and the dated public evidence report. Inspect the exact contents of `public/`.
+1. Run the checks above with Playwright and Chrome available. Verify the résumé hash and the dated public evidence report. Inspect the exact contents of `public/`. Open the featured projects from their shared links in fresh tabs, try Back and refresh, expand the sample decisions and compare them with the linked test. Check that a denied copy recovers and does not steal focus after switching projects.
 2. In the MDP publishing workspace, stage the `portfolio` target from that folder. Use a clean stage for each build and confirm the hostname and static asset allowlist. The current source already links to screenshots and code for offline demos.
 3. Run the Wrangler dry run, then run the site checker against the local Worker. Verify the redirect aliases, missing-file behaviour, headers and asset hashes.
 4. After approval, publish just the staged portfolio release using temporary access. Verify the live hostname and revoke the release credentials. On failure, restore the prior verified Worker version for this hostname.
